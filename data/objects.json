@@ -1,0 +1,506 @@
+[
+ {
+  "type": 0,
+  "sprite": "stones_20.png",
+  "frameW": 20,
+  "frameH": 20,
+  "entries": [
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 400,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 350,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 200,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 200,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 350,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 300,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 500,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 150,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 200,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 200,
+    "friction": 30
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 150,
+    "friction": 30
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 20,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 20,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 20,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 20,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 20,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 60,
+    "friction": 90
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 60,
+    "friction": 90
+   },
+   {
+    "layer": 0,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   }
+  ]
+ },
+ {
+  "type": 1,
+  "sprite": "stones_30.png",
+  "frameW": 30,
+  "frameH": 30,
+  "entries": [
+   {
+    "layer": 0,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 0,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 1000,
+    "friction": 30
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 30,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 30,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 30,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 30,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 30,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 70,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 70,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 70,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 60,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 2,
+    "weight": 60,
+    "friction": 80
+   },
+   {
+    "layer": 0,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 0,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   }
+  ]
+ },
+ {
+  "type": 2,
+  "sprite": "bushes_big.png",
+  "frameW": 55,
+  "frameH": 55,
+  "entries": [
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 0,
+    "weight": 0,
+    "friction": 0
+   }
+  ]
+ },
+ {
+  "type": 3,
+  "sprite": "bushes_bananas.png",
+  "frameW": 60,
+  "frameH": 60,
+  "entries": [
+   {
+    "layer": 1,
+    "collision": 1,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 1,
+    "weight": 0,
+    "friction": 0
+   }
+  ]
+ },
+ {
+  "type": 4,
+  "sprite": "telega_bricks.png",
+  "frameW": 50,
+  "frameH": 50,
+  "entries": [
+   {
+    "layer": 1,
+    "collision": 1,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 1,
+    "weight": 0,
+    "friction": 0
+   }
+  ]
+ },
+ {
+  "type": 5,
+  "sprite": "ridge.png",
+  "frameW": 70,
+  "frameH": 70,
+  "entries": [
+   {
+    "layer": 1,
+    "collision": 1,
+    "weight": 0,
+    "friction": 0
+   },
+   {
+    "layer": 1,
+    "collision": 1,
+    "weight": 0,
+    "friction": 0
+   }
+  ]
+ }
+]

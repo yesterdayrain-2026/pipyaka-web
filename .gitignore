@@ -1,0 +1,16 @@
+# 运行时与调试产物
+tmp/
+tools/shots/
+*.log
+*-report.json
+
+# 依赖与构建输出
+node_modules/
+.build/
+dist/
+*.zip
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

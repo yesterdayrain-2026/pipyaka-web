@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西瓜大战 · 联机大厅</title>
+<style>
+  :root { color-scheme: dark; --gold:#ffd775; --panel:#111d2d; --line:#36506d; --muted:#9fb1c5; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:26px;
+    background:radial-gradient(circle at 50% -10%, #24405f 0%, #0a111c 55%, #05080d 100%);
+    color:#e8eef7; font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;
+  }
+  main { width:min(900px,100%); }
+  header { text-align:center; margin-bottom:22px; }
+  h1 { margin:0; color:var(--gold); font-size:34px; letter-spacing:2px; text-shadow:0 3px 18px #000a; }
+  .subtitle { margin:8px 0 0; color:var(--muted); font-size:14px; }
+  .backhome {
+    display:inline-block; margin-bottom:10px; padding:6px 14px;
+    border:1px solid #33475f; border-radius:999px;
+    color:#b9c8d9; font-size:13px; text-decoration:none;
+  }
+  .backhome:hover { border-color:var(--gold); color:var(--gold); }
+  .grid { display:grid; grid-template-columns:1.05fr .95fr; gap:16px; }
+  .card { padding:20px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(180deg,#0d192a,#0a1320); box-shadow:0 18px 50px #0006; }
+  .card h2 { margin:0 0 4px; font-size:20px; color:#fff; }
+  .card .hint { margin:0 0 14px; color:var(--muted); font-size:13px; }
+  label { display:block; margin:12px 0 6px; color:#b9c8d9; font-size:13px; }
+  label.check { display:flex; align-items:center; gap:8px; cursor:pointer; }
+  label.check input { width:auto; margin:0; }
+  input, select {
+    width:100%; padding:10px 12px; border:1px solid #3b5573; border-radius:9px;
+    background:#07101b; color:#fff; font:inherit; outline:none;
+  }
+  input:focus, select:focus { border-color:#7aa2c8; }
+  .row { display:flex; gap:10px; }
+  .row > * { flex:1; }
+  button {
+    width:100%; margin-top:14px; padding:11px 14px; border:0; border-radius:9px;
+    background:#2b5f8f; color:#fff; font:inherit; font-weight:700; cursor:pointer;
+    transition:filter .15s, transform .05s;
+  }
+  button:hover { filter:brightness(1.14); }
+  button:active { transform:translateY(1px); }
+  button.primary { background:linear-gradient(180deg,#b4862f,#8d641d); color:#fff8e2; }
+  button.ghost { background:#24374d; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .status { min-height:22px; margin-top:12px; font-size:13px; color:#ffb4b4; }
+  .status.ok { color:#8be58b; }
+  .invite { display:none; margin-top:16px; padding:16px; border:1px solid #6b5a34; border-radius:12px; background:#15150d; }
+  .invite.show { display:block; }
+  .invite h3 { margin:0 0 6px; color:var(--gold); font-size:16px; }
+  .invite code {
+    display:block; margin:8px 0 4px; padding:10px; border-radius:8px; background:#00000066;
+    color:#ffe6a3; font:12px/1.5 monospace; word-break:break-all; user-select:all;
+  }
+  .invite .row button { margin-top:10px; }
+  .help { margin-top:18px; padding:16px 18px; border:1px solid #26384d; border-radius:12px; background:#0a1320cc; color:#9fb1c5; font-size:13px; }
+  .help b { color:#dce7f4; }
+  .help ol { margin:8px 0 0; padding-left:20px; }
+  .help li { margin:4px 0; }
+  .keys { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:6px 18px; margin-top:10px; }
+  .keys span b { color:var(--gold); }
+  .serverbar { display:flex; align-items:center; gap:8px; justify-content:center; margin-top:10px; color:#7f93a9; font-size:12px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#8a4b4b; }
+  .dot.on { background:#54c46a; box-shadow:0 0 8px #54c46a; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } body { padding:14px; } h1 { font-size:27px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="backhome" href="menu.html">← 回主菜单</a>
+    <h1>🍉 西瓜大战 · 联机大厅</h1>
+    <div class="subtitle">主机权威 · 角色移动 / 弹道 / 武器 / AI 机器人 / 夺旗 · 支持 IPv6 与 frp</div>
+    <div class="serverbar"><span id="serverDot" class="dot"></span><span id="serverInfo">正在检测服务器…</span></div>
+  </header>
+
+  <div class="grid">
+    <section class="card">
+      <h2>① 创建房间（当主机）</h2>
+      <p class="hint">你负责跑游戏逻辑。电脑会自动补位，一个人也能开局。</p>
+
+      <label for="name">你的名字</label>
+      <input id="name" maxlength="12" autocomplete="off" spellcheck="false" placeholder="玩家">
+
+      <div class="row">
+        <div>
+          <label for="room">房间号</label>
+          <input id="room" maxlength="8" autocomplete="off" spellcheck="false">
+        </div>
+        <div>
+          <label for="bots">电脑补位</label>
+          <select id="bots">
+            <option value="0">不加电脑</option>
+            <option value="1">1 个</option>
+            <option value="2">2 个</option>
+            <option value="3" selected>3 个</option>
+            <option value="4">4 个</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="mode">模式</label>
+          <select id="mode">
+            <option value="DM">DM · 个人竞赛</option>
+            <option value="TM">TM · 团队竞技</option>
+            <option value="CTF">CTF · 夺旗战</option>
+          </select>
+        </div>
+        <div>
+          <label for="map">地图</label>
+          <select id="map"></select>
+        </div>
+      </div>
+
+      <label for="publicBase">发给好友的地址（本机玩可不管）</label>
+      <input id="publicBase" autocomplete="off" spellcheck="false" placeholder="自动使用局域网地址">
+
+      <label class="check"><input type="checkbox" id="lagSim">
+        本机测试：人为加 60~100ms 延迟（模拟跨省联机的手感）</label>
+
+      <button id="create" class="primary">创建房间并生成邀请</button>
+      <div id="status" class="status"></div>
+
+      <div id="invite" class="invite">
+        <h3>邀请链接已生成</h3>
+        <div id="inviteHint" class="hint"></div>
+        <code id="inviteUrl"></code>
+        <div class="row">
+          <button id="copy" class="ghost">复制链接</button>
+          <button id="enter" class="primary">进入游戏</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>② 加入房间（当好友）</h2>
+      <p class="hint">最稳的方式：直接粘贴主机发来的邀请链接。</p>
+
+      <label for="joinInput">邀请链接 或 房间号</label>
+      <input id="joinInput" autocomplete="off" spellcheck="false" placeholder="粘贴链接，或输入 4 位房间号">
+
+      <button id="join" class="primary">加入房间</button>
+      <button id="solo" class="ghost">先单人打电脑试试</button>
+      <div id="joinStatus" class="status"></div>
+
+      <div class="invite show">
+        <h3>怎么让好友连进来</h3>
+        <ol>
+          <li>同一 WiFi：主机创建房间 → 复制链接 → 微信发给好友。</li>
+          <li>远程联机：把本机 <b>8235</b> 端口用 IPv6 直连或 frp TCP 映射出去，
+              在“发给好友的地址”里填对外地址，例如 <code>http://你的域名:18080/</code>。</li>
+          <li>好友用手机/电脑浏览器打开链接即可，无需安装。</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <div class="help">
+    <b>操作</b>
+    <div class="keys">
+      <span><b>WASD / 方向键</b> 移动</span>
+      <span><b>空格 / J</b> 主武器</span>
+      <span><b>K</b> 副武器</span>
+      <span><b>Q</b> 换主武器</span>
+      <span><b>F / 右键</b> 互动</span>
+      <span><b>Tab</b> 战况</span>
+      <span><b>I</b> 背包</span>
+      <span><b>Esc</b> 暂停</span>
+      <span><b>Enter</b> 回合结束后再来一局（主机）</span>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/lobby.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+[
+ {
+  "name": "ctf_headphones",
+  "mode": "CTF",
+  "file": "ctf_headphones.map",
+  "w": 32,
+  "h": 12
+ },
+ {
+  "name": "ctf_microscheme",
+  "mode": "CTF",
+  "file": "ctf_microscheme.map",
+  "w": 17,
+  "h": 23
+ },
+ {
+  "name": "ctf_monster",
+  "mode": "CTF",
+  "file": "ctf_monster.map",
+  "w": 32,
+  "h": 20
+ },
+ {
+  "name": "dm_crossroad",
+  "mode": "DM",
+  "file": "dm_crossroad.map",
+  "w": 17,
+  "h": 17
+ },
+ {
+  "name": "dm_fall",
+  "mode": "DM",
+  "file": "dm_fall.map",
+  "w": 17,
+  "h": 17
+ },
+ {
+  "name": "dm_placidity",
+  "mode": "DM",
+  "file": "dm_placidity.map",
+  "w": 21,
+  "h": 21
+ },
+ {
+  "name": "dm_target",
+  "mode": "DM",
+  "file": "dm_target.map",
+  "w": 22,
+  "h": 22
+ },
+ {
+  "name": "tm_bouncing",
+  "mode": "TM",
+  "file": "tm_bouncing.map",
+  "w": 27,
+  "h": 27
+ },
+ {
+  "name": "tm_suicide",
+  "mode": "TM",
+  "file": "tm_suicide.map",
+  "w": 27,
+  "h": 17
+ },
+ {
+  "name": "map0",
+  "mode": "campaign",
+  "file": "map0.map",
+  "w": 42,
+  "h": 17
+ },
+ {
+  "name": "map1",
+  "mode": "campaign",
+  "file": "map1.map",
+  "w": 22,
+  "h": 22
+ },
+ {
+  "name": "map10",
+  "mode": "campaign",
+  "file": "map10.map",
+  "w": 33,
+  "h": 27
+ },
+ {
+  "name": "map11",
+  "mode": "campaign",
+  "file": "map11.map",
+  "w": 32,
+  "h": 27
+ },
+ {
+  "name": "map12",
+  "mode": "campaign",
+  "file": "map12.map",
+  "w": 17,
+  "h": 37
+ },
+ {
+  "name": "map13",
+  "mode": "campaign",
+  "file": "map13.map",
+  "w": 42,
+  "h": 17
+ },
+ {
+  "name": "map14",
+  "mode": "campaign",
+  "file": "map14.map",
+  "w": 27,
+  "h": 27
+ },
+ {
+  "name": "map15",
+  "mode": "campaign",
+  "file": "map15.map",
+  "w": 43,
+  "h": 13
+ },
+ {
+  "name": "map16",
+  "mode": "campaign",
+  "file": "map16.map",
+  "w": 27,
+  "h": 17
+ },
+ {
+  "name": "map17",
+  "mode": "campaign",
+  "file": "map17.map",
+  "w": 22,
+  "h": 27
+ },
+ {
+  "name": "map18",
+  "mode": "campaign",
+  "file": "map18.map",
+  "w": 27,
+  "h": 17
+ },
+ {
+  "name": "map19",
+  "mode": "campaign",
+  "file": "map19.map",
+  "w": 19,
+  "h": 19
+ },
+ {
+  "name": "map2",
+  "mode": "campaign",
+  "file": "map2.map",
+  "w": 13,
+  "h": 27
+ },
+ {
+  "name": "map3",
+  "mode": "campaign",
+  "file": "map3.map",
+  "w": 47,
+  "h": 17
+ },
+ {
+  "name": "map4",
+  "mode": "campaign",
+  "file": "map4.map",
+  "w": 17,
+  "h": 42
+ },
+ {
+  "name": "map5",
+  "mode": "campaign",
+  "file": "map5.map",
+  "w": 32,
+  "h": 12
+ },
+ {
+  "name": "map6",
+  "mode": "campaign",
+  "file": "map6.map",
+  "w": 32,
+  "h": 32
+ },
+ {
+  "name": "map7",
+  "mode": "campaign",
+  "file": "map7.map",
+  "w": 12,
+  "h": 32
+ },
+ {
+  "name": "map8",
+  "mode": "campaign",
+  "file": "map8.map",
+  "w": 37,
+  "h": 37
+ },
+ {
+  "name": "map9",
+  "mode": "campaign",
+  "file": "map9.map",
+  "w": 42,
+  "h": 22
+ }
+]

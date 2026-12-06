@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>西瓜大战 · 主菜单</title>
+<!--
+  主菜单（首页）
+  - 背景：真实游戏跑起来的"演示模式"（index.html?demo=1），全场电脑互殴，随机换地图。
+  - 左侧：毛玻璃面板，叠在背景上。
+  - 文字：中文用系统字体画到小画布再整数倍放大（做出像素块），字母/数字用游戏自带的位图字体。
+  必须用 node server.mjs 启动后从它给的地址打开；直接双击本文件进不去（要读地图清单和字体）。
+-->
+<style>
+  :root {
+    --glass: rgba(14, 24, 20, .46);
+    --glass-strong: rgba(14, 24, 20, .74);
+    --line: rgba(255, 255, 255, .20);
+    --hi: rgba(255, 255, 255, .16);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: #0a110d; color: #fff;
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  /* 所有文字都是"小画布放大"，放大后要保持硬边，不然像素块会被抹糊 */
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- 背景：演示对战 ---------- */
+  #bg { position: fixed; inset: 0; overflow: hidden; background: #0a110d; }
+  #bg iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    pointer-events: none;           /* 不抢键盘焦点，也不吃点击 */
+    opacity: 0; transition: opacity .9s ease;
+  }
+  #bg iframe.on { opacity: 1; }
+  /* 左侧压一层暗角，让面板上的字更好认 */
+  #shade {
+    position: fixed; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(4, 10, 8, .5) 0%, rgba(4, 10, 8, .22) 40%, rgba(4, 10, 8, 0) 66%);
+  }
+
+  /* ---------- 左侧毛玻璃面板 ----------
+     宽度约屏幕的 46%（"略少于一半"），玻璃本身画在伪元素上：
+     背景从左边较实渐变到右边完全透明，再用遮罩把左右边缘羽化，
+     所以看不到边框和直角，像一层雾从左边漫出来。 */
+  #panel {
+    position: fixed; left: clamp(10px, 2.6vw, 52px); top: 50%; transform: translateY(-50%);
+    width: clamp(330px, 46vw, 720px);
+    padding: 0; background: none; border: 0; box-shadow: none;
+    isolation: isolate;
+  }
+  /* 玻璃层：三层嵌套叠出来的"渐进模糊"。
+     单层 backdrop-filter 的模糊边界天生是硬边——渐变只能把颜色化开，盖不住"细节突然变清楚"。
+     所以用三层不同半径、不同宽度、各自向右淡出的模糊层：外层轻糊铺得最远，内层重糊最靠里，
+     越往右细节一点点长回来，视觉上是连续的雾，而不是一道切边。
+     注意别在任何一层加 mask：Chromium 里 backdrop-filter 和 mask 同元素时模糊会直接失效。 */
+  #panel > .g {
+    position: absolute; pointer-events: none;
+    top: -50vh; bottom: -50vh; left: -90px;
+    border-radius: 0 320px 320px 0;
+  }
+  #panel > .g1 {
+    right: -210px; z-index: -5;
+    background: linear-gradient(100deg,
+      rgba(9, 18, 14, .40) 0%, rgba(9, 18, 14, .26) 48%,
+      rgba(9, 18, 14, .12) 74%, rgba(9, 18, 14, .03) 92%, rgba(9, 18, 14, 0) 100%);
+    -webkit-backdrop-filter: blur(2px) saturate(105%);
+    backdrop-filter: blur(2px) saturate(105%);
+  }
+  #panel > .g2 {
+    right: -148px; z-index: -4;
+    background: linear-gradient(100deg,
+      rgba(9, 18, 14, .54) 0%, rgba(9, 18, 14, .38) 48%,
+      rgba(9, 18, 14, .18) 76%, rgba(9, 18, 14, .04) 93%, rgba(9, 18, 14, 0) 100%);
+    -webkit-backdrop-filter: blur(6px) saturate(115%);
+    backdrop-filter: blur(6px) saturate(115%);
+  }
+  #panel > .g3 {
+    right: -84px; z-index: -3;
+    background: linear-gradient(100deg,
+      rgba(9, 18, 14, .70) 0%, rgba(9, 18, 14, .55) 50%,
+      rgba(9, 18, 14, .28) 78%, rgba(9, 18, 14, .06) 94%, rgba(9, 18, 14, 0) 100%);
+    -webkit-backdrop-filter: blur(11px) saturate(132%);
+    backdrop-filter: blur(11px) saturate(132%);
+  }
+  #panel > .g4 {
+    right: -10px; z-index: -2;
+    background: linear-gradient(100deg,
+      rgba(9, 18, 14, .86) 0%, rgba(9, 18, 14, .78) 52%,
+      rgba(9, 18, 14, .48) 80%, rgba(9, 18, 14, .12) 94%, rgba(9, 18, 14, 0) 100%);
+    -webkit-backdrop-filter: blur(17px) saturate(150%);
+    backdrop-filter: blur(17px) saturate(150%);
+  }
+  /* 关掉系统动效/低端设备时只留一层，省性能 */
+  @media (prefers-reduced-motion: reduce) {
+    #panel > .g1, #panel > .g2, #panel > .g3 { display: none; }
+  }
+  #pbody {
+    position: relative; max-height: calc(100vh - 40px); overflow: auto;
+    padding: 26px 34px 18px 30px;
+  }
+  #head { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  #menu { display: flex; flex-direction: column; gap: 8px; margin: 18px 0 14px; }
+  .item {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; border-radius: 12px; border: 1px solid transparent;
+    background: rgba(255, 255, 255, .07); color: inherit; text-decoration: none; cursor: pointer;
+    transition: background .12s, border-color .12s, transform .12s;
+  }
+  .item:hover, .item.sel { background: var(--hi); border-color: rgba(255, 255, 255, .30); transform: translateX(3px); }
+  .item.sel::before {
+    content: ""; position: absolute; left: 4px; top: 22%; bottom: 22%; width: 3px;
+    border-radius: 2px; background: #ffd24a;
+  }
+  .item .hint { opacity: .78; }
+  .meta { display: flex; align-items: center; gap: 8px; opacity: .85; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .meta .dot { width: 8px; height: 8px; border-radius: 50%; background: #7a8a80; flex: none; }
+  .meta .dot.on { background: #6fe08a; box-shadow: 0 0 6px #6fe08a; }
+  .meta .col { display: flex; flex-direction: column; gap: 4px; }
+
+  /* ---------- 弹出面板（关卡 / 操作说明） ---------- */
+  .backdrop {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 16px;
+    background: rgba(4, 10, 8, .55);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .backdrop[hidden] { display: none; }
+  .sheet {
+    width: min(760px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 20px 20px 16px;
+    border-radius: 20px; background: var(--glass-strong); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  }
+  .sheet .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .sheet .top .col { display: flex; flex-direction: column; gap: 6px; }
+  .close {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(255, 255, 255, .08); color: #fff; cursor: pointer; font: inherit;
+  }
+  .close:hover { background: var(--hi); }
+
+  /* 关卡格子：5 列 × 4 行，20 关一屏看全 */
+  .levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: 640px; }
+  .tile {
+    position: relative; aspect-ratio: 1.2; display: grid; place-items: center;
+    border-radius: 14px; border: 2px solid rgba(255, 255, 255, .28);
+    background: rgba(255, 255, 255, .08); color: inherit; text-decoration: none; cursor: pointer;
+    transition: transform .12s, background .12s;
+  }
+  .tile:hover { transform: translateY(-2px); background: var(--hi); }
+  .tile.done { background: rgba(70, 170, 100, .30); border-color: rgba(120, 230, 150, .55); }
+  .tile.now { background: rgba(255, 210, 74, .26); border-color: #ffd24a; }
+  .tile.locked { border-style: dashed; opacity: .42; cursor: not-allowed; }
+  .tile.locked:hover { transform: none; background: rgba(255, 255, 255, .08); }
+  .tile .star { position: absolute; top: 5px; right: 6px; }
+  .tile .tag { position: absolute; bottom: 6px; left: 0; right: 0; display: grid; place-items: center; opacity: .85; }
+
+  /* 操作说明 */
+  .keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .keyrow {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px;
+    background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .10);
+  }
+  .keyrow .k { min-width: 76px; display: grid; place-items: center; padding: 5px 8px; border-radius: 8px;
+    background: rgba(255, 255, 255, .14); }
+  .tips { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; opacity: .9; }
+
+  @media (max-width: 860px) {
+    #panel { left: 0; right: 0; width: auto; }
+    #pbody { max-height: calc(100vh - 24px); padding: 20px 20px 14px; }
+    #panel > .g1, #panel > .g2, #panel > .g3 { display: none; }
+    #panel > .g4 { left: -40px; right: -40px; }
+    .keys { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bg iframe { transition: none; }
+    .item, .tile { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 背景：演示模式的对战画面（由下面的脚本创建 iframe） -->
+<div id="bg"></div>
+<div id="shade"></div>
+
+<!-- 左侧毛玻璃菜单 -->
+<aside id="panel">
+<div class="g g1"></div>
+<div class="g g2"></div>
+<div class="g g3"></div>
+<div class="g g4"></div>
+<div id="pbody">
+  <div id="head">
+    <canvas id="title" aria-hidden="true"></canvas>
+    <span class="sr">西瓜大战</span>
+    <canvas id="sub" aria-hidden="true"></canvas>
+    <span class="sr">PIPYAKA 网页重制版</span>
+  </div>
+
+  <nav id="menu">
+    <a class="item" id="btn-continue" href="index.html">
+      <canvas class="label" aria-hidden="true"></canvas><span class="sr">继续剧情</span>
+      <canvas class="hint" aria-hidden="true"></canvas><span class="sr" id="continue-hint">第 1 关</span>
+    </a>
+    <a class="item" id="btn-levels" href="#levels">
+      <canvas class="label" aria-hidden="true"></canvas><span class="sr">剧情关卡</span>
+      <canvas class="hint" aria-hidden="true"></canvas><span class="sr" id="levels-hint">已通关 0/20</span>
+    </a>
+    <a class="item" id="btn-lobby" href="lobby.html">
+      <canvas class="label" aria-hidden="true"></canvas><span class="sr">联机对战</span>
+      <canvas class="hint" aria-hidden="true"></canvas><span class="sr">建房 / 加入</span>
+    </a>
+    <a class="item" id="btn-solo" href="index.html?mode=DM&amp;map=dm_crossroad&amp;bots=3">
+      <canvas class="label" aria-hidden="true"></canvas><span class="sr">单人打电脑</span>
+      <canvas class="hint" aria-hidden="true"></canvas><span class="sr">3 个 AI</span>
+    </a>
+    <a class="item" id="btn-help" href="#help">
+      <canvas class="label" aria-hidden="true"></canvas><span class="sr">操作说明</span>
+      <canvas class="hint" aria-hidden="true"></canvas><span class="sr">键位</span>
+    </a>
+  </nav>
+
+  <div class="meta">
+    <span class="dot" id="srv-dot"></span>
+    <div class="col">
+      <canvas id="srv-canvas" aria-hidden="true"></canvas>
+      <span class="sr" id="srv-text">正在连接服务器…</span>
+      <canvas id="ver-canvas" aria-hidden="true"></canvas>
+      <span class="sr ver" id="ver">web-doubao-20261202 · 20261206g</span>
+    </div>
+  </div>
+</div>
+</aside>
+
+<!-- 面板：剧情关卡 -->
+<div class="backdrop" id="sheet-levels" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="剧情关卡">
+    <div class="top">
+      <div class="col">
+        <canvas id="levels-title" aria-hidden="true"></canvas>
+        <span class="sr">剧情关卡</span>
+        <canvas id="levels-sub" aria-hidden="true"></canvas>
+        <span class="sr" id="levels-sub-text">已通关 0 / 20 关。打过一关才解锁下一关。</span>
+      </div>
+      <button class="close" type="button" data-close><span class="sr">关闭 Esc</span><canvas id="levels-close" aria-hidden="true"></canvas></button>
+    </div>
+    <div class="levels" id="level-grid"></div>
+  </div>
+</div>
+
+<!-- 面板：操作说明 -->
+<div class="backdrop" id="sheet-help" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="操作说明">
+    <div class="top">
+      <div class="col">
+        <canvas id="help-title" aria-hidden="true"></canvas>
+        <span class="sr">操作说明</span>
+        <canvas id="help-sub" aria-hidden="true"></canvas>
+        <span class="sr">键盘操作；手机上会显示触屏按键。</span>
+      </div>
+      <button class="close" type="button" data-close><span class="sr">关闭 Esc</span><canvas id="help-close" aria-hidden="true"></canvas></button>
+    </div>
+    <div class="keys" id="help-keys"></div>
+    <ul class="tips" id="help-tips"></ul>
+  </div>
+</div>
+
+<script type="module">
+// ============================================================================
+// 主菜单逻辑
+//   - 背景：index.html?demo=1 的演示对战，随机换地图（每 25 秒换一张，交叉淡入）
+//   - 存档：localStorage 的 save.json 决定"继续第几关"和关卡解锁
+//   - 文字：中文 = 系统字体画小画布再放大；字母/数字 = 游戏自带位图字体
+// ============================================================================
+import { preload, img } from './js/assets.js';
+import { initFont, drawBitmap, measureBitmap } from './js/font.js';
+
+const TOTAL_LEVELS = 20;
+const SAVE_KEY = 'save.json';
+const NAME_KEY = 'pipyakas.name';
+// 背景换图的间隔；?rotate=3000 可以临时改快（测试用），默认 25 秒。
+const ROTATE_MS = Math.max(1000, Number(new URLSearchParams(location.search).get('rotate')) || 25000);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const $ = id => document.getElementById(id);
+const bg = $('bg');
+
+// ---------------------------------------------------------------- 文字绘制
+// 游戏自带位图字体只有 94 个字符（字母/数字/少量符号），没有中文；
+// 所以按字符判断：有字形的走位图字体，其余走系统字体（画在小画布上再整数倍放大）。
+let glyphs = new Set();
+
+function charWidth(ch, size) {
+  if (glyphs.has(ch)) return measureBitmap(ch);
+  measureCtx.font = `${size}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+  return Math.ceil(measureCtx.measureText(ch).width) + 1;
+}
+const measureCtx = document.createElement('canvas').getContext('2d');
+
+function measureMixed(str, size) {
+  let w = 0;
+  for (const ch of str) w += charWidth(ch, size);
+  return w;
+}
+
+function drawMixed(ctx, str, x, y, size) {
+  let px = x;
+  ctx.textBaseline = 'top';
+  ctx.font = `${size}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+  ctx.fillStyle = '#fff';
+  for (const ch of str) {
+    if (glyphs.has(ch)) {
+      drawBitmap(ctx, ch, px, y);
+      px += measureBitmap(ch);
+    } else {
+      ctx.fillText(ch, px, y + Math.max(0, Math.round((13 - size) / 2)));
+      px += charWidth(ch, size);
+    }
+  }
+  return px - x;
+}
+
+// 生成一个"像素文字"画布：按 scale 倍放大显示，CSS 负责放大，画布保持小尺寸。
+// max：可用宽度（CSS 像素）。放不下就先把放大倍数降到 1，再把字号往下收，保证不溢出面板。
+function layoutText(str, { size = 13, scale = 2, max = 0 } = {}) {
+  let s = size;
+  let w = measureMixed(str, s) + 2;
+  if (max > 0) {
+    // 优先保住放大倍数（像素块的观感），先把字号收到下限；还放不下再降倍数
+    while (s > 9 && w * scale > max) { s--; w = measureMixed(str, s) + 2; }
+    while (scale > 1 && w * scale > max) scale--;
+  }
+  return { size: s, scale, w, h: Math.max(s, 13) + 4 };
+}
+
+function txt(str, opts = {}) {
+  const L = layoutText(str, opts);
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, L.w);
+  c.height = L.h;
+  drawMixed(c.getContext('2d'), str, 1, 2, L.size);
+  c.style.width = (c.width * L.scale) + 'px';
+  c.style.height = (c.height * L.scale) + 'px';
+  c.style.filter = 'drop-shadow(1px 1px 0 rgba(0,0,0,.6))';
+  c.setAttribute('aria-hidden', 'true');
+  return c;
+}
+
+function fillText(el, str, opts = {}) {
+  const L = layoutText(str, opts);
+  el.width = Math.max(1, L.w);
+  el.height = L.h;
+  el.style.width = (el.width * L.scale) + 'px';
+  el.style.height = (el.height * L.scale) + 'px';
+  el.style.filter = 'drop-shadow(1px 1px 0 rgba(0,0,0,.6))';
+  drawMixed(el.getContext('2d'), str, 1, 2, L.size);
+}
+
+// ---------------------------------------------------------------- 存档
+function readSave() {
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (s && typeof s === 'object') {
+      return {
+        level: Math.max(0, Math.min(TOTAL_LEVELS - 1, Number(s.level) || 0)),
+        completed: Math.max(0, Math.min(TOTAL_LEVELS, Number(s.completed) || 0)),
+      };
+    }
+  } catch { /* 存档坏了就当新档 */ }
+  return { level: 0, completed: 0 };
+}
+function readName() {
+  try { return (localStorage.getItem(NAME_KEY) || '').trim().slice(0, 12) || '玩家'; }
+  catch { return '玩家'; }
+}
+
+// ---------------------------------------------------------------- 菜单项
+function mark(sel) {
+  document.querySelectorAll('#menu .item').forEach((el, i) => el.classList.toggle('sel', i === sel));
+}
+let sel = 0;
+const items = () => [...document.querySelectorAll('#menu .item')];
+
+function buildMenu(save, name) {
+  const level = save.level;
+  const continueHref = `index.html?level=${level}`;
+  $('btn-continue').href = continueHref;
+  $('continue-hint').textContent = `第 ${level + 1} 关`;
+  $('levels-hint').textContent = `已通关 ${save.completed}/${TOTAL_LEVELS}`;
+  $('btn-solo').href = `index.html?mode=DM&map=dm_crossroad&bots=3&name=${encodeURIComponent(name)}`;
+
+  const labels = {
+    'btn-continue': ['继续剧情', `第 ${level + 1} 关`],
+    'btn-levels': ['剧情关卡', `已通关 ${save.completed}/${TOTAL_LEVELS}`],
+    'btn-lobby': ['联机对战', '建房 / 加入'],
+    'btn-solo': ['单人打电脑', '3 个 AI'],
+    'btn-help': ['操作说明', '键位'],
+  };
+  for (const [id, [label, hint]] of Object.entries(labels)) {
+    const el = $(id);
+    el.querySelector('canvas.label').replaceWith(txt(label, { size: 14, scale: 2 }));
+    el.querySelector('canvas.hint').replaceWith(txt(hint, { size: 12, scale: 2 }));
+  }
+  fillText($('title'), '西瓜大战', { size: 26, scale: 3 });
+  fillText($('sub'), 'PIPYAKA · 网页重制版', { size: 12, scale: 2 });
+  drawFooter();
+  mark(0);
+}
+
+// 页脚两行字（服务器状态 + 版本号）要跟着面板宽度走：窄屏自动缩小，不然会顶出面板被截掉。
+function footerMax() {
+  const inner = $('pbody').clientWidth - 64;   // pbody 左右内边距（30 + 34）
+  return Math.max(120, inner - 16);            // 再让开左边的状态圆点和间距
+}
+function drawFooter() {
+  fillText($('srv-canvas'), $('srv-text').textContent.trim(), { size: 11, scale: 2, max: footerMax() });
+  fillText($('ver-canvas'), $('ver').textContent.trim(), { size: 11, scale: 2, max: footerMax() });
+}
+let footerTimer = 0;
+addEventListener('resize', () => { clearTimeout(footerTimer); footerTimer = setTimeout(drawFooter, 150); });
+
+// ---------------------------------------------------------------- 关卡面板
+function buildLevels(save) {
+  const unlocked = Math.max(save.level, save.completed);
+  const grid = $('level-grid');
+  grid.textContent = '';
+  for (let i = 0; i < TOTAL_LEVELS; i++) {
+    const done = i < save.completed;
+    const now = i === save.level;
+    const locked = i > unlocked;
+    const el = document.createElement(locked ? 'span' : 'a');
+    el.className = 'tile' + (done ? ' done' : '') + (now ? ' now' : '') + (locked ? ' locked' : '');
+    if (!locked) el.href = `index.html?level=${i}`;
+    el.appendChild(txt(String(i + 1), { size: 14, scale: 2 }));
+    const tag = document.createElement('div');
+    tag.className = 'tag';
+    tag.appendChild(txt(locked ? '未解锁' : now ? '当前' : '已通关', { size: 11, scale: 2 }));
+    el.appendChild(tag);
+    if (done) {
+      const star = document.createElement('canvas');
+      star.className = 'star';
+      star.width = 9; star.height = 9;
+      star.style.width = '18px'; star.style.height = '18px';
+      drawStar(star.getContext('2d'), 4.5, 4.8, 4.4, 2);
+      el.appendChild(star);
+    }
+    const sr = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = `第 ${i + 1} 关 ${locked ? '未解锁' : now ? '当前' : '已通关'}`;
+    el.appendChild(sr);
+    grid.appendChild(el);
+  }
+  fillText($('levels-title'), '剧情关卡', { size: 20, scale: 2 });
+  fillText($('levels-sub'), `已通关 ${save.completed} / ${TOTAL_LEVELS} 关。打过一关才解锁下一关。`, { size: 12, scale: 2 });
+  fillText($('levels-close'), '关闭 Esc', { size: 12, scale: 2 });
+  $('levels-sub-text').textContent = `已通关 ${save.completed} / ${TOTAL_LEVELS} 关。打过一关才解锁下一关。`;
+}
+
+function drawStar(ctx, cx, cy, outer, inner) {
+  ctx.fillStyle = '#ffd24a';
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? inner : outer;
+    const a = -Math.PI / 2 + i * Math.PI / 5;
+    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+// ---------------------------------------------------------------- 操作说明
+const KEYS = [
+  ['W A S D', '移动（方向键也行）'],
+  ['空格 / J', '扔主武器'],
+  ['K', '扔副武器'],
+  ['Q', '换主武器'],
+  ['F / 右键', '互动（开门、捡东西）'],
+  ['B', '装备商店（剧情模式）'],
+  ['I', '背包'],
+  ['Tab', '战况'],
+  ['1 - 5', '用道具'],
+  ['PageUp / PageDown', '背包翻页'],
+  ['M / P / R', '静音 / 像素风 / 天气开关'],
+  ['Esc', '暂停 / 设置'],
+  ['Enter', '确认'],
+];
+const TIPS = [
+  '剧情模式：消灭全部敌人过关；金币可以在商店里买武器、道具和升级。',
+  '联机对战：一个人当主机（负责跑逻辑），其他人用邀请链接进来；最多 8 人。',
+  '联机要连服务器：必须用 node server.mjs 启动后从它给的地址打开，直接双击 html 文件进不去。',
+];
+
+function buildHelp() {
+  const box = $('help-keys');
+  box.textContent = '';
+  for (const [key, desc] of KEYS) {
+    const row = document.createElement('div');
+    row.className = 'keyrow';
+    const k = document.createElement('div');
+    k.className = 'k';
+    k.appendChild(txt(key, { size: 12, scale: 2 }));
+    const d = document.createElement('div');
+    d.appendChild(txt(desc, { size: 12, scale: 2 }));
+    row.appendChild(k);
+    row.appendChild(d);
+    const sr = document.createElement('span');
+    sr.className = 'sr';
+    sr.textContent = `${key}：${desc}`;
+    row.appendChild(sr);
+    box.appendChild(row);
+  }
+  const tips = $('help-tips');
+  tips.textContent = '';
+  for (const line of TIPS) {
+    const li = document.createElement('li');
+    li.appendChild(txt(line, { size: 12, scale: 2 }));
+    tips.appendChild(li);
+  }
+  fillText($('help-title'), '操作说明', { size: 20, scale: 2 });
+  fillText($('help-sub'), '键盘操作；手机上会显示触屏按键。', { size: 12, scale: 2 });
+  fillText($('help-close'), '关闭 Esc', { size: 12, scale: 2 });
+}
+
+// ---------------------------------------------------------------- 面板开关
+const sheets = { levels: $('sheet-levels'), help: $('sheet-help') };
+function openSheet(name) { sheets[name].hidden = false; }
+function closeSheets() { for (const s of Object.values(sheets)) s.hidden = true; }
+function sheetOpen() { return Object.values(sheets).some(s => !s.hidden); }
+
+for (const el of document.querySelectorAll('[data-close]')) el.addEventListener('click', closeSheets);
+for (const s of Object.values(sheets)) {
+  s.addEventListener('pointerdown', e => { if (e.target === s) closeSheets(); });
+}
+$('btn-levels').addEventListener('click', e => { e.preventDefault(); openSheet('levels'); });
+$('btn-help').addEventListener('click', e => { e.preventDefault(); openSheet('help'); });
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (sheetOpen()) { closeSheets(); e.preventDefault(); } return; }
+  if (sheetOpen()) return;
+  const list = items();
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    sel = (sel + (e.key === 'ArrowDown' ? 1 : list.length - 1)) % list.length;
+    mark(sel);
+    e.preventDefault();
+  } else if (e.key === 'Enter') {
+    list[sel]?.click();
+    e.preventDefault();
+  }
+});
+for (const [i, el] of items().entries()) {
+  el.addEventListener('pointerenter', () => { sel = i; mark(sel); });
+}
+
+// ---------------------------------------------------------------- 服务器状态
+async function refreshServer() {
+  const dot = $('srv-dot');
+  let line;
+  let ok = false;
+  if (location.protocol === 'file:') {
+    line = '请用 node server.mjs 启动后从它给的地址打开';
+  } else {
+    try {
+      const res = await fetch('/api/status', { cache: 'no-store' });
+      if (!res.ok) throw new Error('bad status');
+      const st = await res.json();
+      ok = true;
+      line = `服务器在线 · 端口 ${st.port} · 房间 ${st.rooms?.length || 0}`;
+    } catch {
+      line = '没连上服务器：请用 server.mjs 启动';
+    }
+  }
+  dot.classList.toggle('on', ok);
+  $('srv-text').textContent = line;
+  drawFooter();
+}
+
+// ---------------------------------------------------------------- 背景演示对战
+let maps = [];
+let lastMap = '';
+let current = null;
+
+async function loadMaps() {
+  try {
+    const list = await (await fetch('data/manifest.json', { cache: 'no-cache' })).json();
+    maps = list.filter(m => m.mode !== 'campaign');
+  } catch { maps = []; }
+}
+
+// 一张地图要铺满窗口，得放大多少倍：1 = 一个地图像素正好占一个屏幕像素；
+// 数字越大越糊，也越容易在边缘露出地图外的黑。所以优先选"倍数小"的大地图。
+const TILE_PX = 30;   // 和游戏里的 TILE 一致
+function mapZoomCost(m, W, H) {
+  const pxW = (m.w || 0) * TILE_PX, pxH = (m.h || 0) * TILE_PX;
+  if (!pxW || !pxH) return 99;
+  return Math.max(W / pxW, H / pxH);
+}
+
+function pickMap() {
+  if (!maps.length) return null;
+  const W = Math.max(320, innerWidth), H = Math.max(240, innerHeight);
+  const pool = maps.filter(m => m.name !== lastMap);
+  const from = pool.length ? pool : maps;
+  // 只在最清晰的前三名里随机：既避免每次都是同一张，也不会轮到那种被拉得很糊的小地图。
+  const top = from
+    .map(m => ({ m, cost: mapZoomCost(m, W, H) }))
+    .sort((a, b) => a.cost - b.cost)
+    .slice(0, 3);
+  const m = top[Math.floor(Math.random() * top.length)].m;
+  lastMap = m.name;
+  return m;
+}
+
+
+// 新开一个演示 iframe，等它真的开始渲染了再淡入，然后把旧的撤掉（交叉淡入，不会闪黑屏）。
+function spawnDemo() {
+  const m = pickMap();
+  if (!m) return;
+  const f = document.createElement('iframe');
+  f.tabIndex = -1;
+  f.setAttribute('aria-hidden', 'true');
+  f.dataset.map = m.name;
+  f.src = `index.html?demo=1&map=${encodeURIComponent(m.name)}&bots=5`;
+  f.addEventListener('load', () => { if (f.contentWindow) f.contentWindow.__demoReady = false; });
+  bg.appendChild(f);
+  const old = current;
+  current = f;
+  if (old) setTimeout(() => old.remove(), 1200);
+}
+
+// 演示模式那边渲染出第一帧后会 postMessage 告诉这边，然后才淡入。
+addEventListener('message', e => {
+  if (e.data?.type !== 'demo-ready') return;
+  const f = [...bg.querySelectorAll('iframe')].find(x => x.contentWindow === e.source);
+  if (f) f.classList.add('on');
+});
+
+function rotateLoop() {
+  if (!document.hidden && !reduceMotion) spawnDemo();
+}
+
+// ---------------------------------------------------------------- 启动
+async function boot() {
+  const save = readSave();
+  const name = readName();
+  try {
+    const fontJson = await (await fetch('data/font.json', { cache: 'no-cache' })).json();
+    await preload(['font/font.png']);
+    // preload 可能在图片"已缓存但 load 事件还没派发"时就返回，这时 img() 还是 null，
+    // 位图字体一画就抛异常。所以再轮询一小会儿，确认真的能拿到图才启用位图字体。
+    for (let i = 0; i < 200 && !img('font/font.png'); i++) await new Promise(r => setTimeout(r, 20));
+    await initFont();
+    if (img('font/font.png')) glyphs = new Set(fontJson.glyphs.map(g => g.ch));
+  } catch (e) {
+    console.warn('位图字体加载失败，全部改用系统字体：', e.message);
+    glyphs = new Set();
+  }
+  buildMenu(save, name);
+  buildLevels(save);
+  buildHelp();
+  await loadMaps();
+  spawnDemo();
+  setInterval(rotateLoop, ROTATE_MS);
+  await refreshServer();
+  setInterval(refreshServer, 5000);
+}
+
+boot().catch(e => {
+  console.error(e);
+  $('srv-text').textContent = '主菜单初始化失败：' + e.message;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+[
+ {
+  "type": 0,
+  "file": "walls.png",
+  "frames": 13,
+  "delta": [
+   -10,
+   -12
+  ]
+ },
+ {
+  "type": 1,
+  "file": "wood_walls.png",
+  "frames": 5,
+  "delta": [
+   -12,
+   -10
+  ]
+ },
+ {
+  "type": 2,
+  "file": "gates.png",
+  "frames": 1,
+  "delta": [
+   -10,
+   -37
+  ]
+ },
+ {
+  "type": 3,
+  "file": "house_bottom.png",
+  "frames": 1,
+  "delta": [
+   -30,
+   -30
+  ],
+  "altFile": "bombaka_house_bottom.png"
+ },
+ {
+  "type": 4,
+  "file": "tree_stubs.png",
+  "frames": 4,
+  "delta": [
+   -10,
+   -25
+  ]
+ },
+ {
+  "type": 5,
+  "file": "well.png",
+  "frames": 1,
+  "delta": [
+   5,
+   -20
+  ]
+ },
+ {
+  "type": 6,
+  "file": null,
+  "frames": 0,
+  "delta": [
+   -12,
+   -25
+  ]
+ },
+ {
+  "type": 7,
+  "file": "box.png",
+  "frames": 1,
+  "delta": [
+   0,
+   -18
+  ]
+ }
+]

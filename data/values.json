@@ -1,0 +1,2148 @@
+{
+  "meta": {
+    "game": "Pipyakas (西瓜大战) 1.3.4 (J2ME)",
+    "jarSha256": "51b703a68cca705620e53bf3e95ce6359d3157b9ba13a8bc328f39e4d4371824",
+    "doc": "pipyaka/docs/09-数值总表.md",
+    "source": "汇总 docs/03/04/05/06/07/10 与 re/cfr-src、re/jadx-src、re/bytecode 核实值",
+    "units": {
+      "tilePx": 30,
+      "posFixed": 10,
+      "posScaleNote": "1/10 px 定点：px = f/10，tile = px/30",
+      "velocityUnit": "1/10px/tick",
+      "accelerationUnit": "1/10px/tick^2",
+      "source": "cfr ax.java:29-36,171-184; docs/03 §1"
+    },
+    "tick": {
+      "modelMs": 40,
+      "modelHz": 25,
+      "initialMs": 25,
+      "steadyMsEstimated": 41.5,
+      "steadyHzEstimated": 24,
+      "menuThreadMs": 41,
+      "menuRenderThreadMs": 40,
+      "introThreadMs": 50,
+      "splashFrames": 32,
+      "splashFrameMs": 64,
+      "note": "移植以 40ms/tick(25Hz) 建模；实际对局周期自适应，精确稳态待实机 FPS 实测",
+      "source": "cfr bi.java:2665-2753,3455; jadx bi.java:700,2989-3014,3712-3736; docs/01 §5.2; docs/02 §3"
+    },
+    "world": {
+      "onlineMaps": 9,
+      "onlineMapsBreakdown": {
+        "dm": 4,
+        "tm": 2,
+        "ctf": 3
+      },
+      "campaignMaps": 20,
+      "viewport240x320Tiles": [
+        8,
+        10.67
+      ],
+      "renderZoom": 1,
+      "languages": 2,
+      "source": "be.java:481-493; /maps/list; re/data/maps_index.json; docs/02 §1; lang.txt"
+    },
+    "assets": {
+      "fontPng": [
+        851,
+        13
+      ],
+      "fontHeightPx": 13,
+      "numbersBigFrame": [
+        14,
+        17
+      ],
+      "iconsCount": 41,
+      "iconFrameSizes": {
+        "0-8": [
+          18,
+          16
+        ],
+        "9-39": [
+          20,
+          20
+        ],
+        "40": [
+          28,
+          28
+        ]
+      },
+      "wavCount": 20,
+      "midiCount": 6,
+      "introImages": 47,
+      "source": "bi.be/font 加载行; re/jar-extracted/font/*; re/data/asset_inventory.json; t.java:107-122"
+    }
+  },
+  "physics": {
+    "character": {
+      "speedUnit": "1/10px/tick",
+      "baseSpeedByType": {
+        "0_pipyaka_player": 40,
+        "1_bombaka": 40,
+        "2_slonyaka": 20,
+        "3_ulityaka": 30,
+        "4_cannon": 0,
+        "5_kamikadze": 40,
+        "6_rocketman": 40,
+        "7_miner": 40,
+        "8_bombaka_variant": 40,
+        "9_spider": 40
+      },
+      "terrainBonusPerLevel": 10,
+      "terrainLevels": {
+        "normal": 0,
+        "stone_trail": 3
+      },
+      "berserkerStateBonus": 20,
+      "speedCap": 120,
+      "effectiveSpeeds": {
+        "player_normal": [
+          40,
+          70
+        ],
+        "player_berserker": [
+          60,
+          90
+        ],
+        "slonyaka": [
+          20,
+          50
+        ],
+        "ulityaka": [
+          30,
+          60
+        ],
+        "spider": [
+          40,
+          70
+        ],
+        "cannon": 0
+      },
+      "acceleration": {
+        "rule": "F 每 tick 向 G 逼近 G/10",
+        "accelPerTickForPlayer": 4,
+        "ticksToMax": 10,
+        "secondsToMaxAt25Hz": 0.4,
+        "source": "cfr az.java:2840-2860; jadx az.java:3142-3153"
+      },
+      "movementMode": {
+        "directions": 4,
+        "diagonal": false,
+        "diagonalNormalization": false,
+        "directionCodes": {
+          "0": "down(+y)",
+          "1": "left(-x)",
+          "2": "up(+y-)",
+          "3": "right(+x)"
+        },
+        "inputPriority": [
+          "left",
+          "right",
+          "up",
+          "down"
+        ],
+        "turnAnimFrames": 12,
+        "turnStepY": 3,
+        "source": "jadx az.java:3142-3176,1357-1412; jadx bi.java:3203-3227"
+      },
+      "stop": {
+        "frictionDecel": false,
+        "slideRule": "松手后保持满速，下一次跨格判定(H>300)时硬停",
+        "maxSlidePx": 30,
+        "gridStepUnits": 300,
+        "source": "cfr az.java:1136-1170,2884-2968; jadx az.java:3177-3267"
+      },
+      "inputWindowMs": 300,
+      "source": "cfr az.java:1886-1916,3142-3176; jadx az.java:479-490,3142-3267; jadx bi.java:3203-3236; docs/05 §2/§11.1"
+    },
+    "vertical": {
+      "gravityUnit": "1/10px/tick^2",
+      "objectGravity": 3,
+      "characterDefaultGravity": 12,
+      "characterDefaultGravityNote": "c.f590a<<2 = 3*4",
+      "throwRecoil": {
+        "v": 40,
+        "g": 8,
+        "airTicks": 9,
+        "peakPx": 8,
+        "peakFormula": "discrete: k-=L then e+=k; e seq 32,56,72,80,80 -> peak 80 units = 8px (az.java:2329-2338)",
+        "note": "L=8 是每 tick 速度衰减步长（非重力常量）；默认 L==0 时用 c.a<<2=12"
+      },
+      "aiJump": {
+        "v": 30,
+        "g": 8,
+        "peakPx": 6.4,
+        "airTicks": 9,
+        "peakFormula": "discrete: k=30,L=8 -> e seq 22,44,58,64 -> peak 64 units = 6.4px"
+      },
+      "launch": {
+        "speedBase": 80,
+        "speedByPowerFormula": "5 or 9 * (remaining+1)",
+        "gravity": 3,
+        "distance": "power tiles, till blocked",
+        "verticalFormula": "((remaining*10*30)/G)*3/2",
+        "source": "jadx az.java:1606-1700"
+      },
+      "respawnDrop": {
+        "heightUnits": 3200,
+        "heightPx": 320,
+        "gravity": 12,
+        "fallTicks": 23
+      },
+      "source": "jadx c.java:10; jadx az.java:2423-2434,2664-2677,1661-1668,2292; cfr az.java:2035-2047,1901; az.java:2329-2338（离散积分 k-=L/e+=k），2026-11-21 lead 复核修正"
+    },
+    "respawn": {
+      "protectionTicks": 125,
+      "protectionSecondsAt25Hz": 5,
+      "protectionScope": "联机复活/出生后不可受伤窗口",
+      "deathToRespawnTicks": {
+        "multiplayer": 200,
+        "campaign": 50
+      },
+      "source": "jadx az.java:334,899-913; jadx bi.java:3639,3655; docs/05 §8/§11.1"
+    },
+    "hit": {
+      "hitRadiusUnits": 20,
+      "hitRadiusPx": 20,
+      "hitRadiusTiles": 0.67,
+      "targetScanEveryTicks": 2,
+      "source": "cfr bq.java:1369,851-855; docs/06 §3.3",
+      "hitRadiusNote": "bq.m=20；调用处坐标先 /10 转像素再算距离，故 20px≈0.67 格"
+    },
+    "collisions": {
+      "gridBased": true,
+      "tileBoundaryCheckUnits": 300,
+      "outerRingBlocked": true,
+      "wallBlocksEveryone": true,
+      "characterBlocking": "仅 AI 实体(f162m=true)；本地玩家可穿过角色",
+      "cannonPassable": true,
+      "multiTileCollision": "每条 tag2 只占锚点格",
+      "trailLayerHasPhysics": false,
+      "source": "jadx az.java:1320-1355,859-897; docs/03 §2.4/§3.5; docs/04 §5"
+    },
+    "objects": {
+      "fields": {
+        "LAYER": "0=物理物件 c；1=静态贴图 ax/隐形 aq 挡块",
+        "COLLISION": "0=无 1=角色 2=爆炸 3=两者；映射 c 的爆炸可推/墙反弹标志",
+        "WEIGHT": "质量(克)，仅用于爆炸冲量",
+        "FRICTION": "每 tick 水平速度衰减%",
+        "ELASTICITY": "1.3.4 运行时硬编码 0（未使用）"
+      },
+      "explosionImpulse": "v = strength(0..100) * dirComponent(0..1) * 1000 / WEIGHT",
+      "aqDurability": {
+        "stoneWall": 240,
+        "woodWall": 30,
+        "destroyStages": 4
+      },
+      "aqPush": {
+        "offsetFormula": "impulse/3 accumulated; velocity /=15 per tick; chain halve"
+      },
+      "stacking": false,
+      "objectGravity": 3,
+      "source": "cfr as.java:141-145; jadx c.java:9-106,141-278; jadx aj.java:313-338; jadx aq.java:107-205,294-329,362-397; docs/03 §4; docs/04 §6"
+    }
+  },
+  "camera": {
+    "followTarget": "localPlayer",
+    "forwardOffsetDiv": 4,
+    "forwardOffsetPx240x320": {
+      "down": {
+        "y": 80
+      },
+      "up": {
+        "y": -80
+      },
+      "left": {
+        "x": -60
+      },
+      "right": {
+        "x": 60
+      }
+    },
+    "lerpDivisor": 5,
+    "lerpPerTick": 0.2,
+    "maxStepPx": 60,
+    "maxStepPxFreeCam": 90,
+    "maxStepOnlyPositive": true,
+    "borderPadPx": 15,
+    "freeCamSpeedPxPerTick": 20,
+    "convergeTicksApprox": 5,
+    "convergeSecondsAt25Hz": 0.2,
+    "shake": {
+      "amplitudeField": "f457Q",
+      "framesField": "f458R",
+      "halveWhenRemainingLt": 3
+    },
+    "source": "cfr bi.java:663-719,3064-3076; jadx bi.java:966-1051,3325-3372,687-689; docs/02 §2"
+  },
+  "weapons": [
+    {
+      "id": 0,
+      "name": "西瓜",
+      "kind": "homing_fuse",
+      "asset": "weapons/melon.png",
+      "frame": {
+        "w": 20,
+        "h": 20,
+        "n": 6,
+        "start": 2
+      },
+      "v0": 200,
+      "vz": "rand(5)*10",
+      "bouncePct": 50,
+      "frictionPct": 5,
+      "fuseTicks": 75,
+      "explosion": {
+        "type": 1,
+        "radius": 5,
+        "radiusAfterFlight": 3
+      },
+      "damageAfterFlight": "q/2",
+      "damage": {
+        "base": 90,
+        "perLevel": 18,
+        "upgradeIdx": 1,
+        "hardMul": 1
+      },
+      "cooldownTicks": 0,
+      "liveCap": {
+        "base": 3,
+        "perLevel": 1,
+        "upgradeIdx": 1
+      },
+      "shop": {
+        "price": 1,
+        "qty": 1
+      },
+      "defaultAmmo": 200,
+      "sprite": "c",
+      "source": "cfr bq.java:158-167,1278-1342; cfr az.java:3314-3320,1624; jadx az.java:3565-3576",
+      "launchMode": "placed_deferred",
+      "launchSpeed": 200,
+      "launchHeight": "rand(5)*10",
+      "selfDamage": true,
+      "waitForOwnerReturn": true,
+      "fuseFromPlacement": true
+    },
+    {
+      "id": 1,
+      "name": "硬皮西瓜",
+      "kind": "homing_fuse",
+      "asset": "weapons/melon_hard.png",
+      "frame": {
+        "w": 20,
+        "h": 20,
+        "n": 6,
+        "start": 2
+      },
+      "v0": 200,
+      "vz": "rand(5)*10",
+      "bouncePct": 50,
+      "frictionPct": 5,
+      "fuseTicks": 75,
+      "explosion": {
+        "type": 8,
+        "radius": 5,
+        "radiusAfterFlight": 3
+      },
+      "damageAfterFlight": "q/2",
+      "damage": {
+        "base": 90,
+        "perLevel": 18,
+        "upgradeIdx": 1,
+        "hardMul": 1.5
+      },
+      "cooldownTicks": 0,
+      "liveCap": {
+        "base": 3,
+        "perLevel": 1,
+        "upgradeIdx": 1
+      },
+      "shop": {
+        "price": 15,
+        "qty": 5
+      },
+      "defaultAmmo": 0,
+      "sprite": "c",
+      "source": "cfr bq.java:287-296,1278-1342; cfr az.java:3321-3323; docs/06 §1.1",
+      "launchMode": "placed_deferred",
+      "launchSpeed": 200,
+      "launchHeight": "rand(5)*10",
+      "selfDamage": true,
+      "waitForOwnerReturn": true,
+      "fuseFromPlacement": true
+    },
+    {
+      "id": 2,
+      "name": "砖块",
+      "kind": "physical",
+      "asset": "weapons/brick.png",
+      "frame": {
+        "w": 20,
+        "h": 17,
+        "n": 6,
+        "start": 0
+      },
+      "v0": 100,
+      "vz": 30,
+      "bouncePct": 1,
+      "frictionPct": 1,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 2,
+        "radius": 1
+      },
+      "damage": {
+        "base": 15,
+        "perLevel": 5,
+        "upgradeIdx": 2,
+        "hardMul": 1
+      },
+      "cooldownTicks": {
+        "base": 30,
+        "perLevel": -5,
+        "upgradeIdx": 2
+      },
+      "liveCap": -1,
+      "stun": {
+        "base": 5,
+        "perLevel": 1,
+        "upgradeIdx": 2
+      },
+      "shop": {
+        "price": 25,
+        "qty": 5
+      },
+      "defaultAmmo": 20,
+      "sprite": "c",
+      "source": "cfr bq.java:198-210,1278-1342; cfr az.java:3340-3344,1624,3379-3388"
+    },
+    {
+      "id": 3,
+      "name": "掷瓜",
+      "kind": "physical",
+      "asset": "weapons/melon_thr.png",
+      "frame": {
+        "w": 20,
+        "h": 20,
+        "n": 6,
+        "start": 2
+      },
+      "v0": 150,
+      "vz": 30,
+      "bouncePct": 1,
+      "frictionPct": 1,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 1,
+        "radius": 2
+      },
+      "damage": {
+        "base": 30,
+        "perLevel": 6,
+        "upgradeIdx": 3,
+        "hardMul": 1
+      },
+      "cooldownTicks": {
+        "base": 30,
+        "perLevel": -5,
+        "upgradeIdx": 3
+      },
+      "liveCap": -1,
+      "shop": {
+        "price": 20,
+        "qty": 5
+      },
+      "defaultAmmo": 20,
+      "sprite": "c",
+      "source": "cfr bq.java:168-181,1278-1342; cfr az.java:3324-3328,1624"
+    },
+    {
+      "id": 4,
+      "name": "硬皮掷瓜",
+      "kind": "physical",
+      "asset": "weapons/melon_thr_hard.png",
+      "frame": {
+        "w": 20,
+        "h": 20,
+        "n": 6,
+        "start": 2
+      },
+      "v0": 150,
+      "vz": 30,
+      "bouncePct": 1,
+      "frictionPct": 1,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 8,
+        "radius": 2
+      },
+      "damage": {
+        "base": 30,
+        "perLevel": 6,
+        "upgradeIdx": 3,
+        "hardMul": 1.5
+      },
+      "cooldownTicks": {
+        "base": 30,
+        "perLevel": -5,
+        "upgradeIdx": 3
+      },
+      "liveCap": -1,
+      "shop": {
+        "price": 30,
+        "qty": 5
+      },
+      "defaultAmmo": 0,
+      "sprite": "c",
+      "source": "cfr bq.java:297-310,1278-1342; cfr az.java:3329-3331"
+    },
+    {
+      "id": 5,
+      "name": "弹力西瓜",
+      "kind": "bounce",
+      "asset": "weapons/rabber_melon.png",
+      "frame": {
+        "w": 30,
+        "h": 30,
+        "n": 10,
+        "start": 2
+      },
+      "v0": 50,
+      "vz": 40,
+      "bouncePct": 100,
+      "frictionPct": 1,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 1,
+        "radius": 5
+      },
+      "damage": {
+        "base": 60,
+        "perLevel": 12,
+        "upgradeIdx": 4,
+        "hardMul": 1
+      },
+      "cooldownTicks": {
+        "base": 80,
+        "perLevel": -10,
+        "upgradeIdx": 4
+      },
+      "liveCap": -1,
+      "bouncePlanMax": 5,
+      "bounceDamagePerContact": 30,
+      "bounceContactCap": null,
+      "shop": {
+        "price": 35,
+        "qty": 5
+      },
+      "defaultAmmo": 15,
+      "sprite": "c",
+      "source": "cfr bq.java:224-236,1278-1342; cfr az.java:3332-3339,1624,1694-1884",
+      "bouncePhysics": {
+        "wallRollback": "bothAxesFullVelocity",
+        "wallReflectPct": 100,
+        "wallNudge": "reflectedHitAxisVelocity/3",
+        "launchVz": 40,
+        "wallBounceVz": null,
+        "landingVz": 35,
+        "centerAlignUnitsPerTick": 5,
+        "damagePerContact": 30,
+        "contactCap": null
+      },
+      "selfDamage": true,
+      "renderPass": "topmost",
+      "renderHeightOffsetTiles": -1
+    },
+    {
+      "id": 6,
+      "name": "硬皮弹力瓜",
+      "kind": "bounce",
+      "asset": "weapons/rabber_melon_hard.png",
+      "frame": {
+        "w": 30,
+        "h": 30,
+        "n": 10,
+        "start": 2
+      },
+      "v0": 50,
+      "vz": 40,
+      "bouncePct": 100,
+      "frictionPct": 1,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 8,
+        "radius": 5
+      },
+      "damage": {
+        "base": 60,
+        "perLevel": 12,
+        "upgradeIdx": 4,
+        "hardMul": 1.5
+      },
+      "cooldownTicks": {
+        "base": 80,
+        "perLevel": -10,
+        "upgradeIdx": 4
+      },
+      "liveCap": -1,
+      "bouncePlanMax": 5,
+      "bounceDamagePerContact": 30,
+      "bounceContactCap": null,
+      "shop": {
+        "price": 50,
+        "qty": 5
+      },
+      "defaultAmmo": 0,
+      "sprite": "c",
+      "source": "cfr bq.java:311-323,1278-1342; cfr az.java:3337-3339",
+      "bouncePhysics": {
+        "wallRollback": "bothAxesFullVelocity",
+        "wallReflectPct": 100,
+        "wallNudge": "reflectedHitAxisVelocity/3",
+        "launchVz": 40,
+        "wallBounceVz": null,
+        "landingVz": 35,
+        "centerAlignUnitsPerTick": 5,
+        "damagePerContact": 30,
+        "contactCap": null
+      },
+      "selfDamage": true,
+      "renderPass": "topmost",
+      "renderHeightOffsetTiles": -1
+    },
+    {
+      "id": 7,
+      "name": "菠萝",
+      "kind": "physical_range_speed",
+      "asset": "weapons/ananas.png",
+      "frame": {
+        "w": 40,
+        "h": 40,
+        "n": 1,
+        "start": 0
+      },
+      "v0": {
+        "formula": "clamp(data[0],2..9)*6",
+        "fallback": 60
+      },
+      "vz": 60,
+      "bouncePct": 1,
+      "frictionPct": 100,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 5,
+        "radius": 5
+      },
+      "damage": {
+        "base": 90,
+        "perLevel": 18,
+        "upgradeIdx": 5,
+        "hardMul": 1
+      },
+      "cooldownTicks": {
+        "base": 60,
+        "perLevel": -5,
+        "upgradeIdx": 5
+      },
+      "liveCap": -1,
+      "explodesOnGround": true,
+      "destroysMines": true,
+      "shop": {
+        "price": 40,
+        "qty": 5
+      },
+      "defaultAmmo": 10,
+      "sprite": "c",
+      "source": "cfr bq.java:182-197,1278-1342; cfr az.java:3355-3359,1624,1670-1684; jadx aj.java:348-353",
+      "renderPass": "topmost"
+    },
+    {
+      "id": 8,
+      "name": "硬菠萝",
+      "kind": "physical_range_speed",
+      "asset": "weapons/ananas_hard.png",
+      "frame": {
+        "w": 40,
+        "h": 40,
+        "n": 1,
+        "start": 0
+      },
+      "v0": {
+        "formula": "clamp(data[0],2..9)*6",
+        "fallback": 60
+      },
+      "vz": 60,
+      "bouncePct": 1,
+      "frictionPct": 100,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 7,
+        "radius": 5
+      },
+      "damage": {
+        "base": 90,
+        "perLevel": 18,
+        "upgradeIdx": 5,
+        "hardMul": 1.5
+      },
+      "cooldownTicks": {
+        "base": 60,
+        "perLevel": -5,
+        "upgradeIdx": 5
+      },
+      "liveCap": -1,
+      "explodesOnGround": true,
+      "destroysMines": true,
+      "shop": {
+        "price": 60,
+        "qty": 5
+      },
+      "defaultAmmo": 0,
+      "sprite": "c",
+      "source": "cfr bq.java:324-338,1278-1342; cfr az.java:3360-3362,1885-1899",
+      "renderPass": "topmost"
+    },
+    {
+      "id": 9,
+      "name": "袜子",
+      "kind": "physical_dot",
+      "asset": "weapons/sock.png",
+      "frame": {
+        "w": 20,
+        "h": 20,
+        "n": 7,
+        "start": 0
+      },
+      "v0": 100,
+      "vz": 30,
+      "bouncePct": 1,
+      "frictionPct": 5,
+      "fuseTicks": 250,
+      "explosion": {
+        "type": 3,
+        "radius": 2,
+        "silent": true,
+        "durationTicks": 250
+      },
+      "damage": {
+        "base": 90,
+        "perLevel": 18,
+        "upgradeIdx": 6,
+        "hardMul": 1
+      },
+      "cooldownTicks": {
+        "base": 80,
+        "perLevel": -10,
+        "upgradeIdx": 6
+      },
+      "liveCap": -1,
+      "shop": {
+        "price": 50,
+        "qty": 5
+      },
+      "defaultAmmo": 2,
+      "sprite": "c",
+      "source": "cfr bq.java:249-263,1278-1342; cfr az.java:3350-3354,1624; jadx bq.java:803-805; jadx aj.java:698-706",
+      "cloud": {
+        "durationTicks": 250,
+        "radius": 2,
+        "shape": "manhattan",
+        "damage": "fullWeaponDamage",
+        "followTarget": true,
+        "stopWhenTargetAirborne": true,
+        "visibleWhenFollowingTarget": false,
+        "visibleWhenStationary": true,
+        "asset": "fx/cloud_green_medium.png",
+        "frameW": 30,
+        "frameH": 30,
+        "frames": 11,
+        "emitterIntervalTicks": 15,
+        "puffHiddenTicks": "15 + rand(25)",
+        "puffFrames": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "groundDecal": {
+          "asset": "items/sock.png",
+          "frameW": 28,
+          "frameH": 18,
+          "lifetimeTicks": 250
+        }
+      }
+    },
+    {
+      "id": 10,
+      "name": "香蕉皮",
+      "kind": "trap",
+      "asset": "weapons/banana_skin.png",
+      "frame": {
+        "w": 30,
+        "h": 30,
+        "n": 4,
+        "start": "rand"
+      },
+      "v0": null,
+      "vz": null,
+      "bouncePct": null,
+      "frictionPct": null,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 6,
+        "radius": 0,
+        "note": "不走 aj 爆炸；走 11 参受击/眩晕通道"
+      },
+      "damage": {
+        "base": 0,
+        "perLevel": 0
+      },
+      "hitStatus": {
+        "slideTiles": 6,
+        "speedBase": 80,
+        "speedPerTerrainLevel": 10,
+        "wallImpactDamage": 15,
+        "wallStunSeconds": 2,
+        "stunOnlyEnemy": true
+      },
+      "cooldownTicks": 0,
+      "liveCap": {
+        "base": 3,
+        "perLevel": 1,
+        "upgradeIdx": 8
+      },
+      "shop": {
+        "price": 25,
+        "qty": 5
+      },
+      "defaultAmmo": 3,
+      "sprite": "i",
+      "source": "cfr bq.java:237-248,1278-1342; jadx az.java:1698,3203-3206",
+      "triggerOnEnter": true,
+      "allowAirborne": true,
+      "allowOwner": true
+    },
+    {
+      "id": 11,
+      "name": "耙子",
+      "kind": "trap_melee",
+      "asset": "weapons/rake.png",
+      "frame": {
+        "w": 42,
+        "h": 48,
+        "n": 14,
+        "start": "rand"
+      },
+      "v0": null,
+      "vz": null,
+      "bouncePct": null,
+      "frictionPct": null,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 0,
+        "radius": 0,
+        "effectiveRadiusMin": 1
+      },
+      "damage": {
+        "base": 60,
+        "perLevel": 12,
+        "upgradeIdx": 7,
+        "hardMul": 1
+      },
+      "cooldownTicks": 0,
+      "liveCap": {
+        "base": 3,
+        "perLevel": 1,
+        "upgradeIdx": 7
+      },
+      "shop": {
+        "price": 40,
+        "qty": 5
+      },
+      "defaultAmmo": 3,
+      "sprite": "i",
+      "source": "cfr bq.java:211-223,1278-1342; cfr az.java:3345-3349,3371-3377",
+      "durabilityFormula": "3 + upgrades[7]",
+      "ownerPickupRefund": 0,
+      "breakOnSlonyaka": true,
+      "airborneTargetDamage": "currentHp",
+      "ownerSelfDamage": true,
+      "visualSequence": "idle then trigger frame 10"
+    },
+    {
+      "id": 12,
+      "name": "炸弹",
+      "kind": "fuse",
+      "asset": "weapons/bomb.png",
+      "frame": {
+        "w": 30,
+        "h": 30,
+        "n": 4,
+        "start": "rand"
+      },
+      "v0": 100,
+      "vz": 30,
+      "launchMode": "placed_deferred",
+      "launchSpeed": 100,
+      "launchVz": 30,
+      "bouncePct": 1,
+      "frictionPct": 100,
+      "fuseTicks": 75,
+      "explosion": {
+        "type": 4,
+        "radius": 5,
+        "radiusAfterFlight": 3
+      },
+      "damageAfterFlight": "q/2",
+      "damage": {
+        "base": 90,
+        "perLevel": 0
+      },
+      "cooldownTicks": 0,
+      "liveCap": 3,
+      "shop": {
+        "price": 10,
+        "qty": 5
+      },
+      "defaultAmmo": 0,
+      "sprite": "c",
+      "source": "cfr bq.java:264-274,1278-1342; cfr az.java:3363-3365,647-650",
+      "selfDamage": true,
+      "waitForOwnerReturn": true,
+      "fuseFromPlacement": true
+    },
+    {
+      "id": 13,
+      "name": "地雷",
+      "kind": "trap",
+      "asset": "weapons/mine.png",
+      "frame": {
+        "w": 16,
+        "h": 14,
+        "n": 5,
+        "start": "rand"
+      },
+      "v0": null,
+      "vz": null,
+      "bouncePct": null,
+      "frictionPct": null,
+      "fuseTicks": -1,
+      "explosion": {
+        "type": 6,
+        "radius": 2
+      },
+      "damage": {
+        "base": 60,
+        "perLevel": 0
+      },
+      "cooldownTicks": 0,
+      "liveCap": 3,
+      "shop": {
+        "price": 30,
+        "qty": 5
+      },
+      "defaultAmmo": 2,
+      "sprite": "i",
+      "source": "cfr bq.java:275-286,1278-1342; cfr az.java:3365-3367",
+      "ownerSelfDamage": true,
+      "visible": true
+    }
+  ],
+  "items": {
+    "list": [
+      {
+        "id": 0,
+        "name": "香蕉",
+        "icon": "^22~",
+        "effect": "heal + banana_ammo",
+        "heal": {
+          "base": 45,
+          "perLevel": 6,
+          "upgradeIdx": 8
+        },
+        "grantWeapon": {
+          "id": 10,
+          "ammo": 1
+        },
+        "durationSec": 0,
+        "price": 15,
+        "qty": 1,
+        "default": 5,
+        "pickupBr": 4,
+        "respawnSec": 90,
+        "source": "cfr az.java:1981-1984; cfr bq.java:1266-1268,1311-1320; cfr br.java:14,423-431"
+      },
+      {
+        "id": 1,
+        "name": "狂暴",
+        "icon": "^29~",
+        "effect": "berserker",
+        "durationSec": 30,
+        "damageTakenMul": 0.5,
+        "blockThrowing": true,
+        "stunImmune": true,
+        "auraDamage": {
+          "formula": "target.maxHP/2 + 15*c[9]",
+          "min": 50,
+          "note": "范围冲击光环：对半径内目标（排除自身/象型/炮台/腾空）造成 maxHP/2+15*c[9]，最低 50；不是固定 30",
+          "source": "jadx az.java:2922-2955 (cfr az.java:3607-3635 m46e=15*c[9])"
+        },
+        "price": 30,
+        "qty": 1,
+        "default": 1,
+        "pickupBr": 2,
+        "respawnSec": 60,
+        "source": "cfr az.java:2219-2245; jadx az.java:901-903,1926-1928,2922-2955; cfr br.java:14,223-231",
+        "wornHat": {
+          "asset": "items/berserker.png",
+          "frameW": 35,
+          "frameH": 35,
+          "offsetX": 0,
+          "offsetY": -13
+        }
+      },
+      {
+        "id": 2,
+        "name": "隐身",
+        "icon": "^28~",
+        "effect": "invisible",
+        "durationSec": 30,
+        "price": 40,
+        "qty": 1,
+        "default": 0,
+        "pickupBr": 3,
+        "respawnSec": 90,
+        "source": "cfr az.java:2265-2291; jadx az.java:2636-2655,3338-3540; cfr br.java:14,233-241",
+        "aiUntargetable": true,
+        "hideBodyFromOtherPlayers": true,
+        "wornHat": {
+          "asset": "items/invisible.png",
+          "frameW": 35,
+          "frameH": 35,
+          "offsetX": 0,
+          "offsetY": -19
+        }
+      },
+      {
+        "id": 3,
+        "name": "护甲(卡斯卡)",
+        "icon": "^31~",
+        "effect": "armor",
+        "durationSec": 30,
+        "damageTakenMul": 0.5,
+        "stunImmune": true,
+        "price": 25,
+        "qty": 1,
+        "default": 0,
+        "pickupBr": 12,
+        "respawnSec": 60,
+        "source": "cfr az.java:2247-2263; jadx az.java:901-903,2473-2475; cfr br.java:14,243-251",
+        "wornHat": {
+          "asset": "items/kaska.png",
+          "frameW": 36,
+          "frameH": 36,
+          "offsetX": 0,
+          "offsetY": -6
+        }
+      },
+      {
+        "id": 4,
+        "name": "胡萝卜",
+        "icon": "^23~",
+        "effect": "heal",
+        "heal": {
+          "base": 30,
+          "perLevel": 6,
+          "upgradeIdx": 10
+        },
+        "durationSec": 0,
+        "price": 15,
+        "qty": 1,
+        "default": 0,
+        "pickupBr": 10,
+        "respawnSec": 90,
+        "source": "cfr az.java:1985-1987; cfr bq.java:1271-1273,1311-1320; cfr br.java:14,355-363"
+      }
+    ],
+    "pickupsBr": {
+      "respawnSecById": [
+        0,
+        0,
+        60,
+        90,
+        90,
+        60,
+        0,
+        60,
+        60,
+        60,
+        90,
+        60,
+        60,
+        60,
+        60,
+        60,
+        0
+      ],
+      "ids": {
+        "1": "trampoline",
+        "2": "berserker",
+        "3": "invisible",
+        "4": "item0_banana",
+        "5": "weapon9_sock_ammo",
+        "6": "ctf_flag",
+        "7": "weapon2_brick_ammo",
+        "8": "weapon5_rabber_ammo",
+        "9": "weapon3_thrown_ammo",
+        "10": "item4_carrot",
+        "11": "weapon0_melon_ammo",
+        "12": "armor_kaska",
+        "13": "weapon7_ananas_ammo",
+        "14": "weapon12_bomb_ammo",
+        "15": "weapon13_mine_ammo",
+        "16": "death_bag"
+      },
+      "doubleBonusFactor": 1.3333,
+      "source": "cfr br.java:14,36-171,541-575; jadx br.java:569-579; docs/03 §5.4; docs/06 §5.2"
+    },
+    "weaponSpawnRespawn": {
+      "rake60s": 60,
+      "bananaSkin30s": 30,
+      "bananaSkinJitterDiv": 3,
+      "source": "cfr bq.java:1196-1207; cfr bi.java:3395-3427"
+    },
+    "mapTags": {
+      "tag0": "地面层",
+      "tag1": "迹线层",
+      "tag2": "静态物件 aq",
+      "tag3": "地面物件 c/ax",
+      "tag4": "实体/刷点",
+      "source": "docs/03 §0/§1.3"
+    }
+  },
+  "enemies": {
+    "types": [
+      {
+        "id": 0,
+        "name": "Pipyaka",
+        "asset": "chars/pipyaka.png",
+        "hp": "90+15*upg0",
+        "hpNote": "玩家",
+        "speed": 40,
+        "attack": "玩家14种武器",
+        "attackCooldownTicks": null,
+        "campaignSpawnPoints": 20
+      },
+      {
+        "id": 1,
+        "name": "Bombaka",
+        "asset": "chars/bombaka.png",
+        "hp": 90,
+        "speed": 40,
+        "attack": "throw_weapon(main id12)",
+        "attackCooldownTicks": 25,
+        "campaignSpawnPoints": 50
+      },
+      {
+        "id": 2,
+        "name": "Slonyaka",
+        "asset": "chars/slonyaka.png",
+        "hp": -1,
+        "hpNote": "特殊：永不为正血/感染体",
+        "speed": 20,
+        "attack": "contact_infect_dot",
+        "attackCooldownTicks": null,
+        "campaignSpawnPoints": 9
+      },
+      {
+        "id": 3,
+        "name": "Ulityaka",
+        "asset": "chars/ulityaka.png",
+        "hp": 50,
+        "speed": 30,
+        "attack": "bq(-4) spit range5",
+        "attackCooldownTicks": 50,
+        "campaignSpawnPoints": 48
+      },
+      {
+        "id": 4,
+        "name": "Cannon",
+        "asset": "chars/cannon.png",
+        "hp": 240,
+        "speed": 0,
+        "attack": "bq(-5) cannon range8",
+        "attackCooldownTicks": 25,
+        "campaignSpawnPoints": 14
+      },
+      {
+        "id": 5,
+        "name": "Kamikadze",
+        "asset": "chars/skins/bombaka_kamikadze.png",
+        "hp": 60,
+        "speed": 40,
+        "attack": "self_destruct 5 blast",
+        "attackCooldownTicks": 25,
+        "campaignSpawnPoints": 0
+      },
+      {
+        "id": 6,
+        "name": "Rocketman",
+        "asset": "chars/skins/bombaka_rocketman.png",
+        "hp": 120,
+        "speed": 40,
+        "attack": "bq(-6) rocket range7",
+        "attackCooldownTicks": 100,
+        "campaignSpawnPoints": 3
+      },
+      {
+        "id": 7,
+        "name": "Miner",
+        "asset": "chars/skins/bombaka_miner.png",
+        "hp": 90,
+        "speed": 40,
+        "attack": "throw_weapon(secondary id13)",
+        "attackCooldownTicks": 25,
+        "campaignSpawnPoints": 0
+      },
+      {
+        "id": 8,
+        "name": "BombakaVariant",
+        "asset": "chars/bombaka.png",
+        "hp": 90,
+        "speed": 40,
+        "attack": "dash_teleport_to_player",
+        "attackCooldownTicks": 25,
+        "campaignSpawnPoints": 10
+      },
+      {
+        "id": 9,
+        "name": "Spider",
+        "asset": "chars/spider.png",
+        "hp": 30,
+        "speed": 40,
+        "attack": "pounce range3 + contact explode",
+        "attackCooldownTicks": 50,
+        "campaignSpawnPoints": 8
+      }
+    ],
+    "hpSource": "cfr az.java:3280-3311 / jadx az.java:3579-3605",
+    "speedSource": "cfr az.java:1886-1916 / jadx az.java:1886-1915",
+    "attackCooldownSource": "jadx b.java:163-185; docs/05 §2",
+    "campaignStats": {
+      "spawnPointTotal": 162,
+      "spawnBudgetTotal": 311,
+      "initiallyOpenBudget": 123,
+      "initiallyClosedBudget": 188,
+      "ayEnableTriggerCount": 80,
+      "victoryTriggerPerMap": 1,
+      "type8Count": 10,
+      "source": "docs/05 §10.4; re/data/maps_parsed"
+    },
+    "onlineSpawnPoints": 67,
+    "source": "docs/05 §2/§10.4/§10.5"
+  },
+  "ai": {
+    "difficultyTiers": [
+      {
+        "menuValue": 0,
+        "label": "低级",
+        "paramFormula": "1+rand(10)",
+        "paramRange": [
+          1,
+          10
+        ]
+      },
+      {
+        "menuValue": 1,
+        "label": "中级",
+        "paramFormula": "1+rand(3)",
+        "paramRange": [
+          1,
+          3
+        ]
+      },
+      {
+        "menuValue": 2,
+        "label": "高级",
+        "paramFormula": "3+rand(3)+1",
+        "paramRange": [
+          4,
+          6
+        ]
+      },
+      {
+        "menuValue": 3,
+        "label": "终极",
+        "paramFormula": "6+rand(4)+1",
+        "paramRange": [
+          7,
+          10
+        ]
+      }
+    ],
+    "difficultyEffectThresholds": {
+      "diffLt4": "换向时清零300ms计时器→不以跑状态移动；攻击后额外停顿 5-diff tick",
+      "diffGt0": "攻击阶段冷却 10/diff tick",
+      "diffLe2": "近身开火不检查脚下障碍/道具",
+      "diffLe1": "路径探测可穿过有道具格",
+      "diffGt3": "避免自伤：不用爆炸武器打近处高血量目标",
+      "nameColorThresholds": {
+        "le3": "^24~",
+        "4to6": "^25~",
+        "ge7": "^26~"
+      }
+    },
+    "viewRadiusTiles": 8,
+    "targetScanEveryTicks": 2,
+    "initialActionDelayTicks": 10,
+    "attackCooldownTicksByEnemyType": {
+      "default": 25,
+      "d3": 50,
+      "d4": 25,
+      "d6": 100,
+      "d9": 50
+    },
+    "specialAttackRangeTiles": {
+      "d3": 5,
+      "d5": 1,
+      "d6": 7,
+      "d8": 7,
+      "d9": 3
+    },
+    "wander": {
+      "state0_chancePerTickPercent": 5,
+      "state4_retargetTicksRange": [
+        25,
+        125
+      ],
+      "note": "q=0 游荡：**受阻 → 100% 换向**；**可走 → 1/20 一次性闸**（`b.java:1067-1078`；不是每 tick 5%，q-ai CONSENSUS 定案）",
+      "oneShotGate": true
+    },
+    "blindThrow": {
+      "facingAwayBaseProbability": "1/3 at distance0; 1/n at distance n",
+      "unconditionalPerTick": "1/100"
+    },
+    "botEquipRandomizeEveryTicks": 375,
+    "botEquipRandomizeSecondsAt25Hz": 15,
+    "botsMax": 10,
+    "teamBalanceModes": {
+      "0": "alternate",
+      "1": "player_chosen_or_server",
+      "2": "humans_vs_bots"
+    },
+    "ctfDistanceFloodFill": {
+      "passes": 2,
+      "relaxRounds": 4
+    },
+    "source": "jadx b.java:118-185,330-425,502-604,636-1050,1223-1320; jadx bi.java:1638-1663; jadx bo.java:673-675; docs/05 §9/§11.2"
+  },
+  "net": {
+    "transport": {
+      "kind": "JSR-82 Bluetooth RFCOMM (btspp://)",
+      "topology": "客端先探测主机服务并上报自身 btspp URL，主机再回连客端；数据长连接方向恒为 host→client",
+      "serviceUuid": "F0E0D0C0B0A000908070605040302010",
+      "serviceName": "Ujaki",
+      "serviceUrlTemplate": "btspp://localhost:<uuid>;name=Ujaki",
+      "discoveryAccessCode": 10390323,
+      "discoveryAccessCodeNote": "0x9E8B33 = GIAC；setDiscoverable 与 startInquiry 使用同一值",
+      "urlDedupePrefixLen": 20,
+      "source": "docs/08 §1.1/§1.2；cfr ad.java:28,41-48,77-79；bd.java:73,95；g.java:29；ah.java:19-98；d.java:30-168"
+    },
+    "serviceUuid": "F0E0D0C0B0A000908070605040302010",
+    "serviceName": "Ujaki",
+    "serviceUuidSource": "docs/08 §1.1；cfr ad.java:28；与 transport.serviceUuid 同值",
+    "protocolVersion": 3,
+    "protocolVersionNote": "4 字节大端 int；主机先发自身版本再读客端版本，双方都按 3 校验；不匹配时客端显示 r=70/71 版本错误页或主机不登记该客端",
+    "handshake": {
+      "hostWritesFirst": {
+        "versionInt": 3
+      },
+      "clientSends": [
+        "version:int32=3",
+        "ownBtsppUrl(len8+bytes)",
+        "teamColor:u8  # be.g"
+      ],
+      "hostReads": [
+        "clientVersion:int32",
+        "clientUrl(len8+bytes)",
+        "clientTeamColor:u8"
+      ],
+      "bothSleepMs": 3000,
+      "hostConnectBackRetryMax": 3,
+      "clientServiceSearchRetryMax": 3,
+      "clientCachedDeviceDelayMs": 5000,
+      "source": "docs/08 §1.2/§1.3/§1.4/§8.1；cfr ah.java:42-67,94-95；d.java:35-105,126-164；au.java:36-40；bd.java:245-256；e.java:15；g.java:19-22"
+    },
+    "framing": {
+      "lengthPrefixBytes": 4,
+      "lengthEndian": "big",
+      "opcodeOffsetInPayload": 0,
+      "opcodeBytes": 1,
+      "payloadLayout": "[opcode:u8][opcode-specific fields...]",
+      "flushPerLogicTick": true,
+      "tcpLikeReliableOrdered": true,
+      "note": "RFCOMM 本身可靠有序；应用层无序号/无重传/无周期快照，仅按需快照与 50 次拒绝校正",
+      "source": "docs/08 §2.1/§2.2；cfr p.java:60-97；be.java:607-642（be.a(int)=4B 大端）；bi.java:3437-3443"
+    },
+    "maxPlayers": 8,
+    "maxPlayersSource": "docs/08 §8.3；cfr l.java:599-608（显示钳 7）；re/jar-extracted/menu/status_bt1.png（8 帧）",
+    "maxPlayersBasis": "无显式 8 常量；蓝牙 piconet 上限 7 从设备+主机=8；大厅人数图标 8 帧（0..7 客端）且显示钳制 7",
+    "modes": {
+      "0": "Deathmatch",
+      "1": "Teamplay",
+      "2": "CTF"
+    },
+    "modesSource": "docs/08 §0/#1/§8.2；op1 payload[1]；cfr be.a:B；bi.a()→be.a",
+    "friendlyFire": {
+      "field": "be.c:Z",
+      "note": "op1 中随开局下发（payload[3]）",
+      "source": "docs/08 §0/#1；op1 payload[3]；cfr bi.java:1461；be.c:Z"
+    },
+    "opcodes": {
+      "1": {
+        "name": "game_start",
+        "direction": "H→C(逐个)",
+        "payload": "[1][mode:u8][0:u8][friendlyFire:u8][slot:u8][mapNameLen:u8][mapName][playerCount:u8][playerData:3*playerCount]",
+        "trigger": "主机开局广播，每个客端一次；playerData 每玩家 3B = 出生格x/y/队色",
+        "rateLimit": "开局一次/客",
+        "source": "docs/08 §3#1；cfr ad.java:173-202；接收 bi.java:1453-1476"
+      },
+      "2": {
+        "name": "respawn_teleport",
+        "direction": "H→all",
+        "payload": "[2][id:u8][spawnCellX:u8][spawnCellY:u8]",
+        "trigger": "主机对需要复活/传送的 az 检查后下发",
+        "rateLimit": "每 tick 扫描；同一 az 距上次状态更新>=200 tick",
+        "source": "docs/08 §3#2；cfr bi.java:3350-3368；接收 bi.java:1545-1555"
+      },
+      "3": {
+        "name": "cell_move",
+        "direction": "C→H；H 转发 all(排除发送者)",
+        "payload": "[3][id:u8][cellX:u8][cellY:u8]",
+        "trigger": "本地模拟角色跨格（主机自己/客端自己的玩家；bot 由主机发）",
+        "rateLimit": "每跨格事件，约 3-5 次/秒/角色；每 tick 每槽最多 1 条",
+        "source": "docs/08 §3#3/§2.2；cfr az.java:2163,2919,2957；bi.java:1585-1608"
+      },
+      "4": {
+        "name": "facing_intent",
+        "direction": "H→all（代码中仅 bot AI 发送）",
+        "payload": "[4][id:u8][arg:u8][flag:u8][cellX:u8][cellY:u8]",
+        "trigger": "bot 移动/朝向决策；接收端校验当前格后设置朝向",
+        "rateLimit": "决策事件驱动",
+        "source": "docs/08 §3#4；cfr b.java（bot AI）发送点 b.txt:833 偏移160；接收 bi.java:1563-1584"
+      },
+      "5": {
+        "name": "weapon_action",
+        "direction": "C→H；H 校验后转发 all（主机自身动作直接广播）",
+        "payload": "[5][id:u8][cellX:u8][cellY:u8][action:u8][len:u8][payload:len]",
+        "trigger": "武器/技能使用（az.a(byte,boolean,byte,byte,byte[]) 末尾上行）",
+        "rateLimit": "每次使用 1 次",
+        "source": "docs/08 §3#5；cfr az.java:1923-1925；bi.java:2163-2179；接收 bi.java:1609-1641"
+      },
+      "6": {
+        "name": "hp_update",
+        "direction": "H→all",
+        "payload": "[6][id:u8][hp:int32][flagD:u8][flagE:u8]",
+        "trigger": "主机结算伤害/HP 变化",
+        "rateLimit": "每次伤害事件",
+        "source": "docs/08 §3#6；cfr az.txt 发送点 8698 偏移957；bi.java:2181-2194；接收 bi.java:1642-1647"
+      },
+      "7": {
+        "name": "death_event",
+        "direction": "H→all",
+        "payload": "[7][victimId:u8][deathX:int32][deathY:int32][killerId:u8][weaponId:u8][f1:u8][f2:u8]",
+        "trigger": "主机判定死亡；客端据此摆尸体/播报/记分（击杀播报本地生成，不上网）",
+        "rateLimit": "每次死亡 1 次",
+        "source": "docs/08 §3#7；cfr az.java:567；az.txt 发送点 1813 偏移78；bi.java:2196-2224；接收 bi.java:1649-1657"
+      },
+      "8": {
+        "name": "composite_action_state",
+        "direction": "H→all（az 处理器内部转发）",
+        "payload": "[8][id:u8][b1][b2][b3][b4][f1][f2][f3][b5][b6][b7][b8]（13B）",
+        "trigger": "复合动作/受击动画状态",
+        "rateLimit": "事件驱动",
+        "source": "docs/08 §3#8；cfr az.java:1310；az.txt 发送点 4931 偏移406；bi.java:2226-2243；接收 bi.java:1659-1668"
+      },
+      "9": {
+        "name": "inventory_sync",
+        "direction": "C→H",
+        "payload": "[9][id:u8][14][5][11][weapon[14]int32][skill[11]int32][item[5]int32]（5+120B；头部三字节依次=武器/道具/技能长度，线上顺序=武器/技能/道具）",
+        "trigger": "客端战前装备页确认/重发（l.u() 上行；全量快照落地后也会回发）",
+        "rateLimit": "开局一次（可重发）",
+        "source": "docs/08 §3#9；cfr bi.java:1975-1986；l.java:1747；az.java:374-412；接收 bi.java:1518-1543"
+      },
+      "10": {
+        "name": "local_state_clear",
+        "direction": "C→H",
+        "payload": "[10][id:u8]",
+        "trigger": "本地玩家离开无敌/复活态",
+        "rateLimit": "事件驱动",
+        "source": "docs/08 §3#10；cfr bi.java:2245-2253；az.java:2500,2527；接收 bi.java:1556-1562"
+      },
+      "11": {
+        "name": "step_action",
+        "direction": "C→H；H 内部再广播",
+        "payload": "[11][id:u8][cellX:u8][cellY:u8][b1:u8][b2:u8]",
+        "trigger": "走向相邻格的移动/跳跃动作请求；接收端以权威模式重放（主机会自动广播）",
+        "rateLimit": "每次移动请求",
+        "source": "docs/08 §3#11；cfr az.java:1568-1570；bi.java:2255-2265；接收 bi.java:1676-1682"
+      },
+      "12": {
+        "name": "map_object_param",
+        "direction": "任意→?（地图物件）",
+        "payload": "[12][cellX:u8][cellY:u8][value:int32]",
+        "trigger": "可推动/可破坏地图物件参数变化（aq.b(int)）",
+        "rateLimit": "物件事件",
+        "source": "docs/08 §3#12；cfr aq.java:1104-1287（发送点 aq.txt:1285 偏移356）；bi.java:2267-2279；接收 bi.java:1683-1688"
+      },
+      "13": {
+        "name": "nickname",
+        "direction": "C→H；H 改名后广播",
+        "payload": "[13][id:u8][len:u8][name]",
+        "trigger": "开局客端报名；主机检测重名后加 _n 后缀回发",
+        "rateLimit": "开局每客 1 次 + 重名修正",
+        "source": "docs/08 §3#13；cfr bi.java:2129-2139；接收 bi.java:1477-1517"
+      },
+      "14": {
+        "name": "sync_request",
+        "direction": "C→H",
+        "payload": "[14][playerId:u8 或 0][targetSlot:u8]",
+        "trigger": "客端同步请求：playerId=0 请求全量快照；否则请求该玩家单人快照（校验拒绝>50 次触发）",
+        "rateLimit": "按需",
+        "source": "docs/08 §3#14/§2.2；cfr bu.java:155-163；接收 bi.java:1689-1697"
+      },
+      "15": {
+        "name": "snapshot",
+        "direction": "H→C(定向)",
+        "payload": "sub=0 全量：[15][0]+拾取物表+投射物表+地图物件状态表+score0:int32+score1:int32+玩家表+两面CTF旗；sub=id 单人：[15][id][cellX][cellY][facing:u8][flag:u8][relayFlag:u8]",
+        "trigger": "仅按需：客端加入/105 恢复/50 次拒绝校正/op14 请求；无周期性全量快照",
+        "rateLimit": "按需，非周期",
+        "source": "docs/08 §3#15/§2.2/§4.1；cfr bi.java:1988-2113（全量）与 2115-2127（单人）；接收 bi.java:1698-1883"
+      },
+      "16": {
+        "name": "ammo_sync",
+        "direction": "H→owner C（定向）；C→H",
+        "payload": "[16][id:u8][weaponId:u8][ammo:int32]",
+        "trigger": "弹药变化（az.a(byte,int,boolean)）",
+        "rateLimit": "每次弹药变化",
+        "source": "docs/08 §3#16；cfr bi.java:2281-2297；az.java:1949-1952；接收 bi.java:1884-1893"
+      },
+      "17": {
+        "name": "action_status_blob",
+        "direction": "C→H（效果函数内由主机广播）",
+        "payload": "[17][id:u8][type:u8][len:u8][payload:len]",
+        "trigger": "特殊动作/状态：type=0 蓄力瞄准(3B)，1/2/3/5 为状态效果(1B)",
+        "rateLimit": "事件驱动",
+        "source": "docs/08 §3#17；cfr bi.java:2299-2312；az.java:2164,2215,2243,2261,2289,2595；接收 bi.java:1895-1908"
+      },
+      "18": {
+        "name": "spawn_pickup",
+        "direction": "H→all",
+        "payload": "[18][type:u8][cellX:u8][cellY:u8]",
+        "trigger": "主机刷出拾取物（随机补给 5s 检查一次；地图刷点重生）",
+        "rateLimit": "随机项<=1/5s + 各刷点计时",
+        "source": "docs/08 §3#18/§7.2；cfr bi.java:2314-2322（发送），2864-2867、3400-3404；接收 bi.java:1909-1912"
+      },
+      "19": {
+        "name": "spawn_projectile",
+        "direction": "H→all",
+        "payload": "[19][type:u8][cellX:u8][cellY:u8][0][0]（6B）",
+        "trigger": "主机刷出机关弹体/ag 记录 type=1 的投射物",
+        "rateLimit": "事件驱动",
+        "source": "docs/08 §3#19；cfr bi.java:3406-3424；接收 bi.java:1913-1916"
+      },
+      "20": {
+        "name": "ctf_flag",
+        "direction": "C→H；H 内部再广播",
+        "payload": "[20][team:u8][state:u8][carrierId:u8][cellX:u8][cellY:u8][event:u8]",
+        "trigger": "CTF 旗状态：state 0=归位/1=掉落/2=被携带；event 0=无/1=拾旗/2=夺旗得分/3=交还",
+        "rateLimit": "旗事件驱动 + 每 tick 检查旗不在家则补发归位事件",
+        "source": "docs/08 §3#20/§7.1；cfr br.java:271,278,285,424；bi.java:1140-1203,3266-3278；接收 bi.java:1917-1920"
+      },
+      "21": {
+        "name": "use_item",
+        "direction": "C→H",
+        "payload": "[21][id:u8][itemId:u8]",
+        "trigger": "使用拾取物/道具（az.b(byte,boolean)）",
+        "rateLimit": "每次使用",
+        "source": "docs/08 §3#21；cfr az.java:1991-1993；bi.java:2324-2331；接收 bi.java:1921-1927"
+      },
+      "22": {
+        "name": "item_state_value",
+        "direction": "H→owner C（定向）；C→H",
+        "payload": "[22][id:u8][itemId:u8][value:int32]",
+        "trigger": "道具效果参数/剩余量（az.b(byte,int,boolean)）",
+        "rateLimit": "每次变化",
+        "source": "docs/08 §3#22；cfr az.java:2027-2029；bi.java:2333-2349；接收 bi.java:1928-1938"
+      },
+      "101": {
+        "name": "player_leave",
+        "direction": "H→C(广播)/写入方自派",
+        "payload": "[101][slot:u8]",
+        "trigger": "主机关闭某链路时通知自己+其余客端该玩家离场（bu.i()）",
+        "rateLimit": "离场事件",
+        "source": "docs/08 §2.3；cfr bu.java:272-290；接收 bi 分发 op101 → az.b()"
+      },
+      "102": {
+        "name": "ping",
+        "direction": "C→H",
+        "payload": "[102]",
+        "trigger": "客端 p 构造后立即发；此后每收到 103 立刻再发",
+        "rateLimit": "频率约 1/RTT，且受每 tick 冲刷限制(<=tick 频率)",
+        "source": "docs/08 §2.3；cfr bu.java:59-68；bu.txt 偏移396-403"
+      },
+      "103": {
+        "name": "pong",
+        "direction": "H→C",
+        "payload": "[103]",
+        "trigger": "主机收到 102 后回；客端据此计算 RTT 并再发 102",
+        "rateLimit": "随 102",
+        "source": "docs/08 §2.3；cfr bu.java:348-395（字节码）"
+      },
+      "104": {
+        "name": "host_pause",
+        "direction": "H→C",
+        "payload": "[104]",
+        "trigger": "主机暂停/重置广播（af.f()→各 bu.j()）：清空收发队列，接收方 ac.a(0)",
+        "rateLimit": "暂停事件",
+        "source": "docs/08 §2.3/§2.4；cfr af.java:33-38；bu.java:292-299"
+      },
+      "105": {
+        "name": "host_resume",
+        "direction": "H→C",
+        "payload": "[105]",
+        "trigger": "主机恢复广播（af.g()→各 bu.k()）：接收方 ac.a(1)，主机附加该槽位单人快照",
+        "rateLimit": "恢复事件",
+        "source": "docs/08 §2.3/§2.4；cfr af.java:40-45；bu.java:301-320"
+      },
+      "107": {
+        "name": "resume_ack",
+        "direction": "C→H",
+        "payload": "[107][slot:u8]",
+        "trigger": "客端收到 105 后回发；主机收到后把该玩家 az.a 时间戳清 0（标记在线）",
+        "rateLimit": "每次恢复 1 次",
+        "source": "docs/08 §2.3；cfr bu.java:322-329；bu.b 偏移522-563"
+      },
+      "110": {
+        "name": "session_end",
+        "direction": "H→C",
+        "payload": "[110]",
+        "trigger": "主机退出对局/会话结束（af.e()）；接收方 ac.a(2) 清场并关链",
+        "rateLimit": "会话结束一次",
+        "source": "docs/08 §2.3/§2.4；cfr af.java:27-31；bu.b 偏移564-575"
+      },
+      "111": {
+        "name": "version_mismatch",
+        "direction": "H→C / C→H",
+        "payload": "[111][code:u8]",
+        "trigger": "版本不匹配：code 9=对端旧 / 10=对端新；收到方显示 r=70/71 版本错误页并关链",
+        "rateLimit": "握手阶段一次",
+        "source": "docs/08 §2.3/§6.6；cfr p.java:19-43；l.java:2058-2107"
+      }
+    },
+    "controlOpcodesNote": "106 在 bu.j() 客端分支构造，但未找到发送点【待核】；108/109 在 1.3.4 源码中未出现",
+    "syncModel": {
+      "authority": "host",
+      "inboundPump": "每逻辑 tick：主机 af.i() / 客端 bg.g()；出站每 tick 冲刷一次",
+      "perTickPerMessageSlotMax": 1,
+      "perTickPerMessageSlotNote": "bu.g() 每 tick 开始时把所有槽位 a:[Z 置 true；某槽位一次校验失败后置 false，本 tick 内跳过该槽位剩余消息（= 每 tick 每消息槽最多计 1 次失败，校验成功的消息不计数）。出站无固定毫秒限流，仅每 tick 冲刷一次",
+      "outboundFlushPerTick": true,
+      "rejectCountGate": "仅在非暂停态（ac.b()==false，即 not (be.d||e||f||g)）累计拒绝数",
+      "rejectCountingSide": "主机与客端都会累计；主机/客端差异只在 >50 时的动作（ac.a() 判定：主机发 op15 / 客端发 op14）",
+      "messageSlot": "玩家 id；仅 op{2,3,4,5,8,15} 参与（ac.a(byte[]) 取 payload[1]）",
+      "rejectCountThreshold": 50,
+      "rejectThresholdAction": "主机→该槽位 op15 单人快照；客端→op14 请求；期间 b[slot] 阻塞后续该槽位消息直到快照落地",
+      "snapshotPolicy": {
+        "periodicFullSnapshot": false,
+        "fullSnapshotOpcode": 15,
+        "fullSnapshotTriggers": [
+          "客端加入",
+          "105 恢复补发",
+          "拒绝数>50 校正",
+          "op14 请求"
+        ],
+        "targeted": true
+      },
+      "clientPrediction": true,
+      "clientRollback": false,
+      "remoteInterpolation": false,
+      "remotePositionPolicy": "收到 op3/op2 后直接吸附到格心 x*30+15 / y*30+15（ax.a(byte,byte)）",
+      "hostMoveValidation": "当前格→新格必须在朝向方向上恰好相邻一格（bi.a(int,int,int,int,int)）",
+      "lossRecovery": "RFCOMM 可靠有序，应用层无序号/无重传；仅拒绝校正",
+      "tick": {
+        "initialMs": 25,
+        "targetFps": 24,
+        "frameDecimator": "bi.m:0..8 档位 × bi.b 8x12 duty 掩码（11/12→4/12），仅影响重绘不影响收包"
+      },
+      "source": "docs/08 §2.2/§4.1/§4.3/§8.2；cfr bu.java:92-184；bi.java:1445-1943,1945-1965,2739-2749,3455-3473,5032；ax.java:160-175"
+    },
+    "players": {
+      "maxPlayers": 8,
+      "maxPlayersBasis": "蓝牙 piconet 7 从设备+主机=8（无显式 8 常量；大厅图标 8 帧、显示钳 7）",
+      "hostId": 1,
+      "clientIdRule": "回连顺序+2（即 2..N+1）",
+      "botIdRule": "客户端之后顺延；bot 仅在主机建局时创建",
+      "teams": 2,
+      "teamAssignField": "be.h:B",
+      "teamAssignModes": {
+        "0": "alternate(队按玩家序号交替)",
+        "1": "player_chosen_team_color(播放器自选队色/服务器分配)",
+        "2": "humans_vs_bots"
+      },
+      "teamColorField": "be.g:B（握手第 3 段上报）",
+      "lateJoin": false,
+      "source": "docs/08 §5.4/§8.2/§8.3；cfr az.java:382-412；ad.java:182；l.java:599-608"
+    },
+    "lobby": {
+      "hostFlow": [
+        "Create game(action 26 容器)→开始(action 4) 进 r=42 装备页",
+        "装备页确认(action 31) → l.a(case 4) 创建 bi+ad 并进 r=4 等待页",
+        "▶(action 23) → ad.b() 关闭 notifier、启动 au 回连",
+        "au 队列清空 → j.a(1,true) → ak → bi.a(slot=1,mapName) 自动开局"
+      ],
+      "clientFlow": [
+        "Join game(action 5) 创建 bi+bd 进 r=5 设备列表",
+        "发现/选中设备(action 21)→bd.a(index) 连接握手",
+        "收到 op1 → l.a(slot,true) → ak → bi.a(slot,mapName) 进局"
+      ],
+      "menuActions": {
+        "26": "create_game_container",
+        "5": "join_game",
+        "4": "start_host",
+        "23": "host_start_connect_back",
+        "21": "select_device",
+        "20": "refresh_devices",
+        "33": "nickname",
+        "27": "bots_count",
+        "57": "bot_level",
+        "58": "team",
+        "59": "balance",
+        "28": "map",
+        "29": "friendly_fire"
+      },
+      "statusTextKeys": {
+        "15": "Waiting for clients...",
+        "16": "Connected:",
+        "17": "Searching devices..."
+      },
+      "source": "docs/08 §5.1-§5.4；cfr l.java:403-438,1519-1584,2023-2108,2110-2123；ak.java:12-21；au.java:46-47；ad.java:81-87"
+    },
+    "constants": {
+      "handshakeSleepMs": 3000,
+      "hostConnectBackSleepMs": 5000,
+      "clientCachedDeviceDelayMs": 5000,
+      "clientServiceSearchRetryMax": 3,
+      "hostConnectBackRetryMax": 3,
+      "sessionEndDelayMs": 2000,
+      "heartbeat": "client PING [102] / host PONG [103]；客端收到 pong 立即回 ping；频率约 1/RTT，且受每 tick 冲刷限制（<=tick 频率），无固定毫秒间隔",
+      "autosaveTimerMs": 24999,
+      "autosaveAction": "l.c(本地az) 写 btautosave（主机/客端对局中都会跑）",
+      "itemSpawnCheckMs": 4999,
+      "itemSpawnBudgetThreshold": 140,
+      "itemSpawnBudgetAddPerUnit": 500,
+      "ctfFlagSyncCounterTicks": 19,
+      "botUpdateEveryTicks": 375,
+      "respawnCheckTickDiff": 200,
+      "tickInitialMs": 25,
+      "tickTargetFps": 24,
+      "moveCellPx": 30,
+      "source": "docs/08 §1.5/§4.3/§7.2/§8.1/§8.2；cfr bi.java:397,2840-2871,3349-3368,3455-3473；am.java:12-21；be.java:1697-1709；br.java:14",
+      "itemSpawnBudgetOpcode": 18,
+      "itemSpawnBudgetTrigger": "be.Y>=140 -> Y-=140 -> 随机空格生成 br(11) -> op18 广播（仅主机）",
+      "itemBudgetNote": "be.b(n)=Y+=n*500；be.a(weaponId,count)/be.b(itemId,count) 在主机侧按消耗扣减"
+    },
+    "ctf": {
+      "opcode": 20,
+      "states": {
+        "0": "home_or_return",
+        "1": "dropped",
+        "2": "carried"
+      },
+      "events": {
+        "0": "none",
+        "1": "pickup",
+        "2": "capture_score",
+        "3": "returned"
+      },
+      "authority": "host",
+      "scoresField": "bi.f[2]（队0/队1）",
+      "syncRepair": "每 tick 若旗不在基地则补发 [20,team,0,-1,0,0,0] 归位事件",
+      "source": "docs/08 §3#20/§7.1；cfr br.java:271,278,285,424；bi.java:1140-1203,3266-3278"
+    },
+    "botCommandBotsMax": 10,
+    "botCommandBotsMaxSource": "docs/08 §8.2；cfr bi.java:1316,1321-1334；bo.java 菜单上限（docs/05 §9.1）",
+    "pendingVerify": [
+      "op3/op15 之外是否还有玩家朝向同步通道（op4 仅 bot AI 发送）",
+      "op8 的 12 字节字段逐项语义",
+      "op17 五个子类型与 5 种道具的精确对应",
+      "op106 的发送点（客端暂停是否真的发送）",
+      "op14 中 [14,0,slot] 全量请求的实际发送点（源码仅见 [14,slot,ownSlot]）"
+    ],
+    "source": "docs/08-联机协议.md（2026-11-21 定稿）；字节码交叉核对 re/bytecode/*.txt（bi/bu/bd/ad/ah/d/p/af/bg/az/br/aq）"
+  },
+  "ui": {
+    "nativeResolution": [
+      240,
+      320
+    ],
+    "resolutionSource": "dynamic be.c/be.d = Canvas getWidth/getHeight; 240x320 为参考实机分辨率",
+    "renderScale": 1,
+    "menuMargin": {
+      "w": "be.c/6",
+      "h": "be.d/6"
+    },
+    "iconAssets": {
+      "bigIcons": {
+        "file": "menu/big_icons.png",
+        "png": [
+          370,
+          74
+        ],
+        "frame": [
+          74,
+          74
+        ],
+        "frames": 5
+      },
+      "fragswin": {
+        "file": "menu/fragswin.png",
+        "png": [
+          60,
+          60
+        ],
+        "nineSliceCell": 20
+      },
+      "status": {
+        "file": "menu/status.png",
+        "png": [
+          242,
+          22
+        ],
+        "frames": 11
+      },
+      "statusBt1": {
+        "file": "menu/status_bt1.png",
+        "png": [
+          272,
+          34
+        ],
+        "frame": [
+          34,
+          34
+        ],
+        "frames": 8
+      },
+      "loading": {
+        "file": "menu/loading.png",
+        "png": [
+          408,
+          34
+        ],
+        "frame": [
+          34,
+          34
+        ],
+        "frames": 12
+      },
+      "menuIcons": {
+        "file": "menu/menu_icons.png",
+        "png": [
+          600,
+          60
+        ]
+      },
+      "digits": {
+        "file": "menu/digits.png",
+        "png": [
+          104,
+          11
+        ],
+        "frame": [
+          8,
+          11
+        ],
+        "frames": 13
+      }
+    },
+    "font": {
+      "bitmapFontPng": [
+        851,
+        13
+      ],
+      "heightPx": 13,
+      "numbersBigFrame": [
+        14,
+        17
+      ],
+      "iconCommandPrefix": "^",
+      "colorCommandPrefix": "`",
+      "iconsCount": 41
+    },
+    "touch": {
+      "zones": 4,
+      "zoneKeyCodes": [
+        48,
+        57,
+        42,
+        35
+      ],
+      "zoneDirectionIndex": [
+        4,
+        1,
+        2,
+        3
+      ],
+      "hostsPointerEventsFlag": "w.f736a",
+      "note": "默认方向键为 56/52/50/54，触摸区键码与默认方向键不一致；触屏移动方式【待核】",
+      "source": "cfr w.java:144-232,251-266; jadx bi.java:5616-5619; docs/07 §6.4"
+    },
+    "keyMapDefaults": {
+      "C": -6,
+      "D": -7,
+      "E": -21,
+      "F": -22,
+      "G_down": 56,
+      "H_left": 52,
+      "I_up": 50,
+      "J_right": 54,
+      "K_fire": 53,
+      "L_switch": 42,
+      "M_switch": 42,
+      "N_item": 48,
+      "O_item": 48,
+      "B_menu": 49,
+      "source": "jadx be.java:268-283"
+    },
+    "hud": {
+      "messageQueueMax": 3,
+      "messageLifeTicks": 60,
+      "shortMessageTimerStart": 80,
+      "hpBarPods": {
+        "left": [
+          7,
+          9
+        ],
+        "mid": [
+          6,
+          9
+        ],
+        "right": [
+          7,
+          9
+        ]
+      },
+      "damageDigitsSprite": [
+        5,
+        6
+      ],
+      "weaponSlotCount": 2,
+      "scoreboardTab": true,
+      "loadingSpinnerFrames": 12,
+      "source": "cfr ai.java:13-38; jadx bi.java:4061-4064,3475-3484,4200-4205; cfr az.java:203-205; docs/07 §4"
+    },
+    "menuPages": {
+      "r34": "对局内武器/道具九宫格",
+      "r42": "装备/商店页",
+      "r49": "语言选择",
+      "r0": "通用菜单树(主菜单/暂停/子页)",
+      "r4": "联机等待大厅",
+      "r5_8": "联机加入列表",
+      "source": "docs/07 §2.1"
+    },
+    "maxBotsMenu": 10,
+    "botDifficultyMenuLevels": 4,
+    "source": "jadx l.java:728-762; jadx be.java:268-283; docs/07"
+  },
+  "campaign": {
+    "levels": 20,
+    "mapFiles": "campaign/map0.map .. map19.map",
+    "levelIndexBase": 0,
+    "firstLevelNoBgm": true,
+    "bgmTracks": 6,
+    "bgmPerMap": {
+      "0": null,
+      "1": 2,
+      "2": 3,
+      "3": 4,
+      "4": 5,
+      "5": 1,
+      "6": 2,
+      "7": 3,
+      "8": 4,
+      "9": 5,
+      "10-19": "random"
+    },
+    "intro": {
+      "images": 47,
+      "fps": 20,
+      "frameMs": 50
+    },
+    "trial": {
+      "durationMs": 120000,
+      "freeLevelsBeforePurchase": 3
+    },
+    "money": {
+      "default": 250,
+      "carrierInBattle": "az.f163a[0]",
+      "saveKey": "lc",
+      "teamFundsKey": "bm",
+      "teamFundsBonusWeaponCost": 140,
+      "teamFundsCheckEveryMs": 5000
+    },
+    "shop": {
+      "weaponPrices": [
+        1,
+        15,
+        25,
+        20,
+        30,
+        35,
+        50,
+        40,
+        60,
+        50,
+        25,
+        40,
+        10,
+        30
+      ],
+      "weaponBatches": [
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "itemPrices": [
+        15,
+        30,
+        40,
+        25,
+        15
+      ],
+      "itemBatches": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "upgradePricePerLevel": 100,
+      "upgradeMaxLevels": [
+        24,
+        5,
+        7,
+        8,
+        10,
+        12,
+        14,
+        16,
+        19,
+        20,
+        23
+      ],
+      "shopOrder": {
+        "weapons": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "items": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "upgrades": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      },
+      "weaponCycleOrder": [
+        1,
+        4,
+        3,
+        6,
+        5,
+        8,
+        7,
+        2,
+        9,
+        12,
+        0,
+        13,
+        11,
+        10
+      ],
+      "source": "cfr bq.java:1278-1371; cfr l.java:2345-2380; cfr bo.java:723-891; docs/06 §6"
+    },
+    "save": {
+      "career": {
+        "rms": "autosave",
+        "keys": [
+          "levels completed",
+          "cur level",
+          "xp",
+          "wcountN",
+          "wknownN",
+          "skN",
+          "picountN",
+          "piknownN",
+          "primr",
+          "secnd",
+          "lc"
+        ]
+      },
+      "loadout": {
+        "rms": "btautosave",
+        "keys": [
+          "wcountN",
+          "skN",
+          "picountN",
+          "bm"
+        ]
+      },
+      "settings": {
+        "rms": "settings"
+      }
+    },
+    "result": {
+      "levelCompletedText": "bt.b(21)",
+      "toBeContinuedText": "bt.b(22)",
+      "retryText": "bt.b(23)",
+      "winCondition": "每图 1 个 ay subtype3 触发器",
+      "loseCondition": "单人本地玩家死亡"
+    },
+    "source": "docs/10 §0-§7; cfr be.java:481-493; cfr bi.java:1409-1427; jadx l.java:2540-2613; jadx as.java:391-399"
+  }
+}

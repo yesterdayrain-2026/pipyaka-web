@@ -1,0 +1,2233 @@
+{
+ "map0": {
+  "size": [
+   42,
+   17
+  ],
+  "triggers": 13,
+  "spawns": 3,
+  "edges": [
+   {
+    "from": [
+     8,
+     12
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     13
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     13
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     7
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     7
+    ],
+    "sub": 5,
+    "to": [
+     3,
+     9
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     5,
+     7
+    ],
+    "sub": 5,
+    "to": [
+     0,
+     8
+    ],
+    "kind": "activate",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     5
+    ],
+    "sub": 8,
+    "to": [
+     0,
+     8
+    ],
+    "kind": "chain",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     2
+    ],
+    "sub": 5,
+    "to": [
+     14,
+     2
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     15,
+     9
+    ],
+    "sub": 5,
+    "to": [
+     21,
+     14
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     28,
+     8
+    ],
+    "sub": 5,
+    "to": [
+     30,
+     10
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     30,
+     10
+    ],
+    "sub": 5,
+    "to": [
+     40,
+     11
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     30,
+     10
+    ],
+    "sub": 5,
+    "to": [
+     40,
+     2
+    ],
+    "kind": "activate",
+    "resolved": true
+   },
+   {
+    "from": [
+     20,
+     5
+    ],
+    "sub": 5,
+    "to": [
+     40,
+     11
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     14,
+     2
+    ],
+    "sub": 5,
+    "to": [
+     15,
+     9
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     0,
+     8
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     2
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [
+   {
+    "from": [
+     15,
+     9
+    ],
+    "sub": 5,
+    "to": [
+     21,
+     14
+    ],
+    "kind": "teleport-to"
+   },
+   {
+    "from": [
+     20,
+     5
+    ],
+    "sub": 5,
+    "to": [
+     40,
+     11
+    ],
+    "kind": "teleport-to"
+   }
+  ],
+  "victory": {
+   "xy": [
+    40,
+    2
+   ],
+   "f11": 0,
+   "initially_active": false,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 2
+  }
+ },
+ "map1": {
+  "size": [
+   22,
+   22
+  ],
+  "triggers": 7,
+  "spawns": 4,
+  "edges": [
+   {
+    "from": [
+     8,
+     3
+    ],
+    "sub": 5,
+    "to": [
+     3,
+     18
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     1,
+     18
+    ],
+    "sub": 5,
+    "to": [
+     13,
+     14
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     14,
+     12
+    ],
+    "sub": 5,
+    "to": [
+     20,
+     1
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     14,
+     12
+    ],
+    "sub": 5,
+    "to": [
+     20,
+     1
+    ],
+    "kind": "activate",
+    "resolved": true
+   },
+   {
+    "from": [
+     0,
+     0
+    ],
+    "sub": 5,
+    "to": [
+     20,
+     1
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     10,
+     1
+    ],
+    "sub": 8,
+    "to": [
+     8,
+     3
+    ],
+    "kind": "chain",
+    "resolved": true
+   },
+   {
+    "from": [
+     13,
+     14
+    ],
+    "sub": 5,
+    "to": [
+     17,
+     12
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   }
+  ],
+  "unresolved": [
+   {
+    "from": [
+     8,
+     3
+    ],
+    "sub": 5,
+    "to": [
+     3,
+     18
+    ],
+    "kind": "teleport-to"
+   },
+   {
+    "from": [
+     13,
+     14
+    ],
+    "sub": 5,
+    "to": [
+     17,
+     12
+    ],
+    "kind": "teleport-to"
+   }
+  ],
+  "victory": {
+   "xy": [
+    20,
+    1
+   ],
+   "f11": 0,
+   "initially_active": false,
+   "incoming_edges": 3,
+   "satisfiable": true,
+   "reachable_nodes": 2
+  }
+ },
+ "map2": {
+  "size": [
+   13,
+   27
+  ],
+  "triggers": 5,
+  "spawns": 4,
+  "edges": [
+   {
+    "from": [
+     8,
+     12
+    ],
+    "sub": 9,
+    "to": [
+     6,
+     14
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     24
+    ],
+    "sub": 5,
+    "to": [
+     4,
+     5
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     4,
+     4
+    ],
+    "sub": 5,
+    "to": [
+     7,
+     1
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     7,
+     7
+    ],
+    "sub": 9,
+    "to": [
+     10,
+     5
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   }
+  ],
+  "unresolved": [
+   {
+    "from": [
+     5,
+     24
+    ],
+    "sub": 5,
+    "to": [
+     4,
+     5
+    ],
+    "kind": "teleport-to"
+   },
+   {
+    "from": [
+     4,
+     4
+    ],
+    "sub": 5,
+    "to": [
+     7,
+     1
+    ],
+    "kind": "teleport-to"
+   }
+  ],
+  "victory": {
+   "xy": [
+    0,
+    0
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 0,
+   "satisfiable": true,
+   "reachable_nodes": 0
+  }
+ },
+ "map3": {
+  "size": [
+   47,
+   17
+  ],
+  "triggers": 5,
+  "spawns": 9,
+  "edges": [
+   {
+    "from": [
+     26,
+     13
+    ],
+    "sub": 9,
+    "to": [
+     31,
+     11
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     1,
+     6
+    ],
+    "sub": 5,
+    "to": [
+     38,
+     11
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     38,
+     11
+    ],
+    "sub": 5,
+    "to": [
+     32,
+     1
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     38,
+     3
+    ],
+    "sub": 9,
+    "to": [
+     34,
+     2
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   }
+  ],
+  "unresolved": [
+   {
+    "from": [
+     38,
+     11
+    ],
+    "sub": 5,
+    "to": [
+     32,
+     1
+    ],
+    "kind": "teleport-to"
+   }
+  ],
+  "victory": {
+   "xy": [
+    32,
+    0
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 0,
+   "satisfiable": true,
+   "reachable_nodes": 0
+  }
+ },
+ "map4": {
+  "size": [
+   17,
+   42
+  ],
+  "triggers": 6,
+  "spawns": 10,
+  "edges": [
+   {
+    "from": [
+     5,
+     3
+    ],
+    "sub": 9,
+    "to": [
+     1,
+     4
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     37
+    ],
+    "sub": 5,
+    "to": [
+     7,
+     16
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     16
+    ],
+    "sub": 5,
+    "to": [
+     1,
+     1
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     3,
+     33
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     33
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     14,
+     33
+    ],
+    "sub": 9,
+    "to": [
+     3,
+     32
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    1,
+    1
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 2
+  }
+ },
+ "map5": {
+  "size": [
+   32,
+   12
+  ],
+  "triggers": 3,
+  "spawns": 5,
+  "edges": [
+   {
+    "from": [
+     12,
+     1
+    ],
+    "sub": 9,
+    "to": [
+     17,
+     2
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     0,
+     0
+    ],
+    "sub": 5,
+    "to": [
+     30,
+     10
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    30,
+    10
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map6": {
+  "size": [
+   32,
+   32
+  ],
+  "triggers": 6,
+  "spawns": 11,
+  "edges": [
+   {
+    "from": [
+     22,
+     18
+    ],
+    "sub": 9,
+    "to": [
+     3,
+     18
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     0,
+     21
+    ],
+    "sub": 9,
+    "to": [
+     5,
+     23
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     25,
+     25
+    ],
+    "sub": 9,
+    "to": [
+     25,
+     26
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     29,
+     1
+    ],
+    "sub": 5,
+    "to": [
+     28,
+     18
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     28,
+     18
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     30
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    5,
+    30
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 2
+  }
+ },
+ "map7": {
+  "size": [
+   12,
+   32
+  ],
+  "triggers": 5,
+  "spawns": 6,
+  "edges": [
+   {
+    "from": [
+     4,
+     18
+    ],
+    "sub": 9,
+    "to": [
+     7,
+     18
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     20
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     30
+    ],
+    "kind": "teleport-to",
+    "resolved": false
+   },
+   {
+    "from": [
+     2,
+     1
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     20
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     4,
+     25
+    ],
+    "sub": 9,
+    "to": [
+     7,
+     26
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   }
+  ],
+  "unresolved": [
+   {
+    "from": [
+     5,
+     20
+    ],
+    "sub": 5,
+    "to": [
+     5,
+     30
+    ],
+    "kind": "teleport-to"
+   }
+  ],
+  "victory": {
+   "xy": [
+    0,
+    30
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 0,
+   "satisfiable": true,
+   "reachable_nodes": 0
+  }
+ },
+ "map8": {
+  "size": [
+   37,
+   37
+  ],
+  "triggers": 10,
+  "spawns": 10,
+  "edges": [
+   {
+    "from": [
+     19,
+     7
+    ],
+    "sub": 9,
+    "to": [
+     13,
+     5
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     10,
+     4
+    ],
+    "sub": 9,
+    "to": [
+     24,
+     3
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     31,
+     18
+    ],
+    "sub": 9,
+    "to": [
+     31,
+     21
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     28,
+     30
+    ],
+    "sub": 9,
+    "to": [
+     24,
+     29
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     9,
+     24
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     31
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     32,
+     1
+    ],
+    "sub": 5,
+    "to": [
+     14,
+     35
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     3,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     3,
+     14
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     11
+    ],
+    "sub": 9,
+    "to": [
+     23,
+     15
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     0,
+     19
+    ],
+    "sub": 9,
+    "to": [
+     3,
+     21
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    14,
+    35
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map9": {
+  "size": [
+   42,
+   22
+  ],
+  "triggers": 6,
+  "spawns": 10,
+  "edges": [
+   {
+    "from": [
+     13,
+     7
+    ],
+    "sub": 9,
+    "to": [
+     9,
+     19
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     15
+    ],
+    "sub": 9,
+    "to": [
+     14,
+     15
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     17,
+     21
+    ],
+    "sub": 9,
+    "to": [
+     17,
+     15
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     15,
+     21
+    ],
+    "sub": 9,
+    "to": [
+     16,
+     16
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     1,
+     1
+    ],
+    "sub": 5,
+    "to": [
+     4,
+     19
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    4,
+    19
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map10": {
+  "size": [
+   33,
+   27
+  ],
+  "triggers": 7,
+  "spawns": 6,
+  "edges": [
+   {
+    "from": [
+     18,
+     5
+    ],
+    "sub": 9,
+    "to": [
+     26,
+     3
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     29,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     26,
+     3
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     8,
+     11
+    ],
+    "sub": 9,
+    "to": [
+     8,
+     10
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     3,
+     18
+    ],
+    "sub": 9,
+    "to": [
+     5,
+     21
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     14,
+     11
+    ],
+    "sub": 9,
+    "to": [
+     17,
+     12
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     20,
+     23
+    ],
+    "sub": 10,
+    "to": [
+     18,
+     23
+    ],
+    "kind": "wave-clear",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    18,
+    23
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map11": {
+  "size": [
+   32,
+   27
+  ],
+  "triggers": 8,
+  "spawns": 8,
+  "edges": [
+   {
+    "from": [
+     16,
+     13
+    ],
+    "sub": 9,
+    "to": [
+     16,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     12,
+     8
+    ],
+    "sub": 9,
+    "to": [
+     4,
+     3
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     9,
+     13
+    ],
+    "sub": 9,
+    "to": [
+     5,
+     10
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     14
+    ],
+    "sub": 9,
+    "to": [
+     16,
+     18
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     26,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     29,
+     14
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     21,
+     21
+    ],
+    "sub": 9,
+    "to": [
+     26,
+     16
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     4,
+     22
+    ],
+    "sub": 5,
+    "to": [
+     16,
+     25
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    16,
+    25
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map12": {
+  "size": [
+   17,
+   37
+  ],
+  "triggers": 14,
+  "spawns": 8,
+  "edges": [
+   {
+    "from": [
+     2,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     1,
+     7
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     14,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     15,
+     13
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     4,
+     18
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     25
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     3,
+     33
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     25
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     11,
+     33
+    ],
+    "sub": 9,
+    "to": [
+     14,
+     19
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     12,
+     18
+    ],
+    "sub": 9,
+    "to": [
+     14,
+     19
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     4,
+     34
+    ],
+    "sub": 9,
+    "to": [
+     8,
+     31
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     8,
+     5
+    ],
+    "sub": 9,
+    "to": [
+     6,
+     8
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     6,
+     8
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     11,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     6,
+     8
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     8,
+     15
+    ],
+    "sub": 9,
+    "to": [
+     6,
+     8
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     7,
+     14
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     33
+    ],
+    "sub": 10,
+    "to": [
+     16,
+     31
+    ],
+    "kind": "wave-clear",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    16,
+    31
+   ],
+   "f11": 0,
+   "initially_active": false,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map13": {
+  "size": [
+   42,
+   17
+  ],
+  "triggers": 5,
+  "spawns": 9,
+  "edges": [
+   {
+    "from": [
+     19,
+     3
+    ],
+    "sub": 9,
+    "to": [
+     21,
+     3
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     39,
+     2
+    ],
+    "sub": 9,
+    "to": [
+     37,
+     1
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     15
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     15
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     9,
+     1
+    ],
+    "sub": 5,
+    "to": [
+     40,
+     15
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    40,
+    15
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map14": {
+  "size": [
+   27,
+   27
+  ],
+  "triggers": 9,
+  "spawns": 12,
+  "edges": [
+   {
+    "from": [
+     23,
+     3
+    ],
+    "sub": 9,
+    "to": [
+     23,
+     9
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     3,
+     16
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     22
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     11,
+     10
+    ],
+    "sub": 9,
+    "to": [
+     13,
+     10
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     10,
+     11
+    ],
+    "sub": 9,
+    "to": [
+     10,
+     13
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     15,
+     16
+    ],
+    "sub": 9,
+    "to": [
+     13,
+     16
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     15
+    ],
+    "sub": 9,
+    "to": [
+     16,
+     13
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     12,
+     12
+    ],
+    "sub": 2,
+    "to": [
+     11,
+     10
+    ],
+    "kind": "chain",
+    "resolved": true
+   },
+   {
+    "from": [
+     26,
+     18
+    ],
+    "sub": 10,
+    "to": [
+     26,
+     16
+    ],
+    "kind": "wave-clear(fallback i,j)",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    26,
+    16
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map15": {
+  "size": [
+   43,
+   13
+  ],
+  "triggers": 7,
+  "spawns": 9,
+  "edges": [
+   {
+    "from": [
+     26,
+     5
+    ],
+    "sub": 9,
+    "to": [
+     32,
+     1
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     4
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     5
+    ],
+    "sub": 9,
+    "to": [
+     19,
+     10
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     1
+    ],
+    "sub": 9,
+    "to": [
+     10,
+     1
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     41,
+     3
+    ],
+    "sub": 10,
+    "to": [
+     38,
+     4
+    ],
+    "kind": "wave-clear",
+    "resolved": true
+   },
+   {
+    "from": [
+     38,
+     4
+    ],
+    "sub": 5,
+    "to": [
+     41,
+     5
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     38,
+     4
+    ],
+    "sub": 5,
+    "to": [
+     41,
+     5
+    ],
+    "kind": "activate",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    41,
+    5
+   ],
+   "f11": 0,
+   "initially_active": false,
+   "incoming_edges": 2,
+   "satisfiable": true,
+   "reachable_nodes": 2
+  }
+ },
+ "map16": {
+  "size": [
+   27,
+   17
+  ],
+  "triggers": 7,
+  "spawns": 10,
+  "edges": [
+   {
+    "from": [
+     18,
+     12
+    ],
+    "sub": 9,
+    "to": [
+     21,
+     12
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     21,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     21,
+     12
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     4,
+     3
+    ],
+    "sub": 9,
+    "to": [
+     5,
+     7
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     18,
+     5
+    ],
+    "sub": 9,
+    "to": [
+     22,
+     3
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     25,
+     6
+    ],
+    "sub": 10,
+    "to": [
+     24,
+     6
+    ],
+    "kind": "wave-clear",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     8
+    ],
+    "sub": 9,
+    "to": [
+     5,
+     7
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    24,
+    6
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map17": {
+  "size": [
+   22,
+   27
+  ],
+  "triggers": 8,
+  "spawns": 8,
+  "edges": [
+   {
+    "from": [
+     12,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     14,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     13,
+     17
+    ],
+    "sub": 9,
+    "to": [
+     17,
+     16
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     1,
+     20
+    ],
+    "sub": 9,
+    "to": [
+     3,
+     15
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     19,
+     20
+    ],
+    "sub": 9,
+    "to": [
+     17,
+     16
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     12,
+     21
+    ],
+    "sub": 9,
+    "to": [
+     7,
+     20
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     10,
+     24
+    ],
+    "sub": 9,
+    "to": [
+     7,
+     20
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     18,
+     5
+    ],
+    "sub": 5,
+    "to": [
+     2,
+     25
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    2,
+    25
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map18": {
+  "size": [
+   27,
+   17
+  ],
+  "triggers": 2,
+  "spawns": 8,
+  "edges": [
+   {
+    "from": [
+     24,
+     2
+    ],
+    "sub": 10,
+    "to": [
+     24,
+     4
+    ],
+    "kind": "wave-clear",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    24,
+    4
+   ],
+   "f11": 1,
+   "initially_active": true,
+   "incoming_edges": 1,
+   "satisfiable": true,
+   "reachable_nodes": 1
+  }
+ },
+ "map19": {
+  "size": [
+   19,
+   19
+  ],
+  "triggers": 13,
+  "spawns": 12,
+  "edges": [
+   {
+    "from": [
+     11,
+     10
+    ],
+    "sub": 2,
+    "to": [
+     13,
+     9
+    ],
+    "kind": "chain",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     10
+    ],
+    "sub": 2,
+    "to": [
+     5,
+     9
+    ],
+    "kind": "chain",
+    "resolved": true
+   },
+   {
+    "from": [
+     13,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     12,
+     4
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     14,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     13,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     15,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     15,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     16,
+     8
+    ],
+    "sub": 9,
+    "to": [
+     16,
+     4
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     5,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     6,
+     4
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     4,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     5,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     3,
+     9
+    ],
+    "sub": 9,
+    "to": [
+     3,
+     6
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     2,
+     8
+    ],
+    "sub": 9,
+    "to": [
+     2,
+     4
+    ],
+    "kind": "enable-spawn",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     0
+    ],
+    "sub": 5,
+    "to": [
+     9,
+     1
+    ],
+    "kind": "teleport-to",
+    "resolved": true
+   },
+   {
+    "from": [
+     7,
+     0
+    ],
+    "sub": 5,
+    "to": [
+     9,
+     1
+    ],
+    "kind": "activate",
+    "resolved": true
+   },
+   {
+    "from": [
+     6,
+     0
+    ],
+    "sub": 10,
+    "to": [
+     7,
+     0
+    ],
+    "kind": "wave-clear",
+    "resolved": true
+   }
+  ],
+  "unresolved": [],
+  "victory": {
+   "xy": [
+    9,
+    1
+   ],
+   "f11": 0,
+   "initially_active": false,
+   "incoming_edges": 2,
+   "satisfiable": true,
+   "reachable_nodes": 2
+  }
+ }
+}

@@ -1,0 +1,16 @@
+serverAddr = "你的 frp 服务器地址"
+serverPort = 7000
+
+[[proxies]]
+name = "web-qoder-http"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8236
+remotePort = 18080
+
+[[proxies]]
+name = "web-qoder-relay"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8126
+remotePort = 18126
